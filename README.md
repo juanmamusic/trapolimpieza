@@ -13,6 +13,9 @@ El español está en el HTML; el inglés, en los objetos `EN` y `D.en`.
 
 Para compartir directo en inglés: agregar `?lang=en` a la dirección.
 
+## Versión en inglés (Amazon)
+En inglés no hay calculadora ni quetzales: los botones llevan a la ficha de Amazon. El precio en dólares y las características se escriben en el objeto `AMAZON` del `<script>`. Lo que esté vacío no se muestra.
+
 ## Antes de publicar el sitio oficial
 - Quitar `<meta name="robots" content="noindex">`.
 - Confirmar con el cliente: WhatsApp del 3035-2971, precios vigentes e IVA, y tarifas de envío.

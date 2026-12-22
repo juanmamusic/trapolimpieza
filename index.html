@@ -108,16 +108,50 @@ img{display:block;max-width:100%}
 @media (max-width:420px){.ficha{padding:0 11px;font-size:.95rem}.ficha .avance{display:none}}
 @media (max-width:359px){.ficha{font-size:.86rem;gap:5px;padding:0 9px}#pista svg{display:none}}
 @media (min-width:900px){
-  .hero{display:flex;align-items:flex-end;min-height:min(900px,100vh)}
+  .hero{display:flex;align-items:flex-end;min-height:clamp(620px,100vh,940px)}
   .limpia{position:absolute;inset:0;height:auto}
-  .limpia video{inset:0 0 0 auto;height:100%;width:84%;object-position:30% 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%);mask-image:linear-gradient(to right,transparent,#000 30%)}
-  .limpia::after{inset:0;height:auto;background:linear-gradient(78deg,oklch(20% .02 250 / .94) 12%,oklch(20% .02 250 / .55) 34%,oklch(20% .02 250 / 0) 52%)}
-  .hero-t{padding:6.5rem 0 var(--s7) max(1.25rem,calc((100vw - 1500px)/2 + 1.25rem));pointer-events:none}
+  .limpia video{inset:0 0 0 auto;height:100%;width:80%;object-position:4% 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%);mask-image:linear-gradient(to right,transparent,#000 30%)}
+  .limpia::after{inset:0;height:auto;background:linear-gradient(78deg,oklch(20% .02 250 / .96) 16%,oklch(20% .02 250 / .72) 36%,oklch(20% .02 250 / 0) 58%)}
+  .hero-t{padding:6.5rem 0 calc(118px + var(--s7)) max(1.25rem,calc((100vw - 1720px)/2 + 1.25rem));pointer-events:none}
   .hero-t a{pointer-events:auto}
-  .hero h1{font-size:clamp(5.4rem,min(11.4vw,17vh),10.5rem);max-width:3.4em;line-height:.82}
-  .hero-t p{font-size:1.25rem;max-width:29ch}
-  .fichas{left:auto;right:var(--s5);top:auto;bottom:var(--s5)}
+  .hero h1{font-size:clamp(5rem,min(9vw,17vh),9rem);max-width:5.2em;line-height:.84}
+  .hero-t p{font-size:1.2rem;max-width:32ch;margin:0;order:2}
+  .hero-f{display:flex;align-items:center;gap:var(--s5);margin-top:var(--s5)}
+  .hero-f .hero-b{flex-direction:column;flex:none}
+  .fichas{left:auto;right:var(--s5);top:auto;bottom:calc(118px + var(--s5))}
 }
+
+@media (min-width:900px) and (max-width:1199px){.hero-t p{max-width:23ch;font-size:1.1rem}.fichas{bottom:auto;top:96px}}
+
+/* franja de accesos sobre el video */
+.franja-h{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--vidrio-borde);background:var(--etiqueta)}
+.franja-h a{position:relative;display:grid;align-content:start;gap:4px;padding:16px 10px 18px 1.25rem;text-decoration:none;color:var(--blanco);border-left:1px solid var(--vidrio-borde);transition:background-color .25s}
+.franja-h a:first-child{border-left:0}
+.franja-h a::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--cinta);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--salida)}
+.franja-h a:hover::before,.franja-h a:focus-visible::before{transform:none}
+.franja-h a:hover{background:var(--vidrio)}
+.franja-h b{font-family:var(--display);font-style:italic;font-weight:850;font-size:clamp(1.65rem,2.9vw,2.6rem);line-height:.95}
+.franja-h span{font-size:clamp(.92rem,1.2vw,1.08rem);line-height:1.35}
+.franja-h svg{display:none}
+@media (min-width:900px){
+  .franja-h{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,oklch(20% .02 250 / .9),oklch(20% .02 250 / .45));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .franja-h a{padding:20px 24px 22px}
+  .franja-h a:first-child{padding-left:max(1.25rem,calc((100vw - 1720px)/2 + 1.25rem))}
+  .franja-h svg{display:block;position:absolute;right:22px;top:24px;color:var(--cinta);transition:transform .3s var(--salida)}
+  .franja-h a:hover svg{transform:translate(3px,3px)}
+}
+
+/* cada idioma tiene su oferta: español por libra, inglés por Amazon */
+html:not([lang=en]) [data-solo=en],html[lang=en] [data-solo=es]{display:none!important}
+.amz-g{display:grid;gap:var(--s6);grid-template-columns:minmax(0,1fr)}
+.amz-g>img{width:100%;height:100%;min-height:260px;max-height:560px;object-fit:cover;border-radius:var(--r)}
+.amz-t{align-self:center}
+.amz-t>p{margin-top:var(--s5);max-width:46ch;font-size:1.15rem;color:var(--tinta-2)}
+.amz-p{font-family:var(--display);font-weight:850;font-size:4.2rem;line-height:1;margin-top:var(--s5);font-variant-numeric:tabular-nums}
+.amz-p small{display:block;font-family:var(--cuerpo);font-weight:500;font-size:.95rem;color:var(--tinta-2);margin-top:6px}
+.amz-t ul{margin:var(--s5) 0 0;padding-left:1.2em;display:grid;gap:var(--s2);max-width:52ch}
+.amz-t .bt{margin-top:var(--s5)}
+@media (min-width:900px){.amz-g{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s7)}}
 
 /* pedido */
 .pedido{padding:var(--s8) 0 var(--s8)}
@@ -256,20 +290,22 @@ img{display:block;max-width:100%}
 </style>
 </head>
 <body>
-<a class="saltar" href="#pedido" data-t="t0">Ir al pedido</a>
+<a class="saltar" data-solo="es" href="#pedido" data-t="t0">Ir al pedido</a>
 
 <header class="nav-p">
   <a href="#inicio" aria-label="Trapo Limpieza, inicio" data-a="aria-label:a0"><img class="logo" src="assets/img/logo.webp" width="520" height="285" alt="Trapo Limpieza"></a>
   <nav aria-label="Principal" data-a="aria-label:a1"><ul>
-    <li><a href="#pedido" data-t="t1">Precios</a></li>
+    <li data-solo="en"><a href="#amazon">Product</a></li>
+    <li data-solo="es"><a href="#pedido" data-t="t1">Precios</a></li>
     <li><a href="#usos" data-t="t2">Usos</a></li>
-    <li><a href="#envios" data-t="t3">Envíos</a></li>
+    <li data-solo="es"><a href="#envios" data-t="t3">Envíos</a></li>
     <li><a href="#contacto" data-t="t4">Contacto</a></li>
   </ul></nav>
   <div class="ctl">
     <button class="son" id="son" type="button" aria-label="Escuchar el jingle"><svg class="off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg><span class="on" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
     <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" lang="es" aria-label="Español" aria-pressed="true">ES</button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
-    <a class="bt bt-1 ms-2" href="#pedido" data-t="armar">Armar pedido</a>
+    <a data-solo="es" class="bt bt-1 ms-2" href="#pedido" data-t="armar">Armar pedido</a>
+    <a class="bt bt-1 ms-2" data-amz target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP" data-solo="en">Buy on Amazon</a>
   </div>
 </header>
 
@@ -280,20 +316,44 @@ img{display:block;max-width:100%}
     <canvas id="mugre" aria-hidden="true"></canvas>
   </div>
   <div class="hero-t">
-    <h1 data-t="t5">Trapo industrial desde <b>Q5 la libra</b></h1>
-    <p data-t="t6">A granel, ordenado o wipe. Pide 20 libras o más y el envío va gratis en el Área Metropolitana.</p>
-    <div class="hero-b">
-      <a class="bt bt-1" href="#pedido" data-t="t7">Calcular mi pedido</a>
-      <a class="bt bt-2" href="tel:+50222515399" data-t="llamar">Llamar 2251-5399</a>
+    <h1 data-t="h1">Trapo industrial desde <b>Q5 la libra</b></h1>
+    <div class="hero-f">
+      <p data-t="hp">A granel, ordenado o wipe. Pide 20 libras o más y el envío va gratis en el Área Metropolitana.</p>
+      <div class="hero-b">
+        <a class="bt bt-1" data-solo="es" href="#pedido">Calcular mi pedido</a>
+        <a class="bt bt-2" data-solo="es" href="tel:+50222515399">Llamar 2251-5399</a>
+        <a class="bt bt-1" data-amz target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP" data-solo="en">Buy on Amazon</a>
+        <a class="bt bt-2" data-solo="en" href="#usos">See it at work</a>
+      </div>
     </div>
   </div>
   <div class="fichas">
     <button class="ficha" id="jin" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg><span id="jin-t"></span><span class="avance" aria-hidden="true"><i id="ava"></i></span></button>
     <button class="ficha" id="pista" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c4-5 7 5 11 0s5-2 7-3M3 14c4-5 7 5 11 0s5-2 7-3M3 20c4-5 7 5 11 0s5-2 7-3"/></svg><span></span></button>
   </div>
+  <nav class="franja-h" data-solo="es" aria-label="Tipos de trapo">
+    <a href="#pedido" data-ir="granel-color"><b>A granel</b><span>Desde Q5.00 la libra</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
+    <a href="#pedido" data-ir="ordenado-color"><b>Ordenado</b><span>Desde Q6.50 la libra</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
+    <a href="#pedido" data-ir="wipe-color"><b>Wipe</b><span>Desde Q9.00 la libra</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
+  </nav>
+  <nav class="franja-h" data-solo="en" aria-label="Uses">
+    <a href="#usos"><b>Garage</b><span>Grease and engine parts</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
+    <a href="#usos"><b>Print shop</b><span>Ink and rollers</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
+    <a href="#usos"><b>Plant</b><span>Oil and machinery</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
+  </nav>
 </section>
 
-<section class="pedido claro" id="pedido">
+<section class="pedido claro" id="amazon" data-solo="en">
+  <div class="container-xl amz-g">
+    <img src="assets/img/bolsas.webp" width="1398" height="742" alt="Three bags of rags with the Trapo Limpieza label: burgundy, black and light blue">
+    <div class="amz-t"><h2 id="amz-h">Now on Amazon</h2>
+      <p id="amz-d">See the current size, price and delivery options on the product page.</p>
+      <div class="amz-p" id="amz-p" hidden></div><ul id="amz-l" hidden></ul>
+      <a class="bt bt-1" data-amz target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP">Buy on Amazon</a></div>
+  </div>
+</section>
+
+<section class="pedido claro" id="pedido" data-solo="es">
   <form class="container-xl" id="form" novalidate>
     <div class="cab">
       <h2 data-t="t8">Elige tu trapo. Mira el total.</h2>
@@ -353,7 +413,7 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
-<section class="env" id="envios">
+<section class="env" id="envios" data-solo="es">
   <div class="container-xl">
     <h2 data-t="t28">Cuánto cuesta que te llegue</h2>
     <div class="ruta"><b data-t="t29">Gratis</b><h3 data-t="t30">Área Metropolitana</h3><p data-t="t31">En pedidos de 20 libras o más.</p></div>
@@ -387,18 +447,18 @@ img{display:block;max-width:100%}
   <div class="container-xl">
     <div class="fin-g">
       <div><h2 data-t="t41">¿Cuántas libras necesitas?</h2>
-        <div class="hero-b"><a class="bt bt-1" href="#pedido" data-t="armar">Armar pedido</a><a class="bt bt-2" href="tel:+50222515399" data-t="llamar">Llamar 2251-5399</a></div></div>
+        <div class="hero-b"><a data-solo="es" class="bt bt-1" href="#pedido" data-t="armar">Armar pedido</a><a data-solo="es" class="bt bt-2" href="tel:+50222515399" data-t="llamar">Llamar 2251-5399</a><a class="bt bt-1" data-amz target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP" data-solo="en">Buy on Amazon</a></div></div>
       <address class="dat mb-0">
         <div><strong>Bodega Peniel</strong>25 Calle 0-06 B, Zona 1<br><span data-t="cd">Ciudad de Guatemala, 01001</span><br><a href="https://www.google.com/maps/search/?api=1&query=25+Calle+0-06+Zona+1+Ciudad+de+Guatemala" target="_blank" rel="noopener" data-t="t42">Cómo llegar</a></div>
-        <div><strong data-t="t43">Teléfonos</strong><a href="tel:+50222515399">2251-5399</a><br><a href="tel:+50230352971">3035-2971</a></div>
-        <div><strong data-t="t44">Horario</strong><span data-t="hor">Lunes a viernes, 8:00 a 17:00<br>Sábados, 8:00 a 12:00</span><br><span class="abre" id="abre" hidden><i></i><span></span></span></div>
+        <div data-solo="es"><strong data-t="t43">Teléfonos</strong><a href="tel:+50222515399">2251-5399</a><br><a href="tel:+50230352971">3035-2971</a></div>
+        <div data-solo="es"><strong data-t="t44">Horario</strong><span data-t="hor">Lunes a viernes, 8:00 a 17:00<br>Sábados, 8:00 a 12:00</span><br><span class="abre" id="abre" hidden><i></i><span></span></span></div>
       </address>
     </div>
     <div class="pie"><span data-t="t45">© 2026 Trapo Limpieza, S.A. Producido en Guatemala.</span><span class="rd"><a href="https://www.facebook.com/TrapodeLimpiezagt" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/trapolimpiezagt" target="_blank" rel="noopener">Instagram</a></span><span data-t="t46">Video ilustrativo creado con IA.</span><span>Powered by JMA Digital</span></div>
   </div>
 </footer>
 
-<div class="barra" id="barra"><div><span id="m-n"></span><b id="m-t"></b></div><a class="bt bt-1" href="#boleta" data-t="t47">Ver pedido</a></div>
+<div class="barra" id="barra"><div data-solo="es"><span id="m-n"></span><b id="m-t"></b></div><a data-solo="es" class="bt bt-1" href="#boleta" data-t="t47">Ver pedido</a><div data-solo="en"><span>Trapo Limpieza</span><b id="m-p">On Amazon</b></div><a class="bt bt-1" data-amz target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP" data-solo="en">Buy</a></div>
 
 <script>
 /* ===== DATOS EDITABLES ===== */
@@ -412,6 +472,9 @@ const PRODUCTOS=[
  {id:'wipe-color',f:'wipe',n:'Wipe color',en:'Wipe, color',c:'Color',p:9,img:'assets/img/wipe-color.webp',alt:'Madeja de wipe de color',altEn:'Bundle of colored wipe'},
  {id:'wipe-blanco',f:'wipe',n:'Wipe blanco',en:'Wipe, white',c:'Blanco',p:15,img:'assets/img/wipe-blanco.webp',alt:'Madeja de wipe blanco',altEn:'Bundle of white wipe'}];
 const ENVIO={gratisDesde:20,capital:25};
+/* Versión en inglés: copiar aquí lo que muestra la ficha de Amazon. Lo que quede vacío no aparece en la página.
+   Ejemplo: precio:'$00.00', fecha:'Dec 22, 2026', detalles:['...','...'] */
+const AMAZON={url:'https://www.amazon.com/dp/B0GWW993HP',titulo:'',descripcion:'',precio:'',fecha:'',detalles:[]};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 document.documentElement.classList.add('js');
@@ -420,6 +483,8 @@ const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ===== IDIOMAS: el español vive en el HTML, el inglés aquí ===== */
 const EN={
+ "h1": "Industrial rags built <b>for grease</b>",
+ "hp": "For the garage, the print shop and the plant. Made in Guatemala, available on Amazon.",
  "t0": "Skip to order",
  "t1": "Prices",
  "t2": "Uses",
@@ -461,7 +526,7 @@ const EN={
  "t38": "Paper gets used once and goes in the trash. An industrial rag gets washed and used again.",
  "t39": "Many are also made from recovered textiles, fabric that no longer ends up in a landfill.",
  "t40": "They already work with us",
- "t41": "How many pounds do you need?",
+ "t41": "Got grease? Get rags.",
  "t42": "Get directions",
  "t43": "Phone",
  "t44": "Hours",
@@ -496,7 +561,7 @@ const D={
   mG:'gratis (Área Metropolitana)',mF:'por confirmar (Área Metropolitana)',mC:' (dentro de la capital)',mI:'interior del país, por operador logístico',
   hola:'Hola, quiero hacer este pedido:',de:'de',prod:'Producto',env:'Envío',nom:'Nombre',abierto:'Abierto ahora',cerrado:'Cerrado ahora. Deja tu pedido por WhatsApp.',
   pasa:'Pásale el trapo',otra:'Ensuciar',oye:'Escucha el jingle',para:'Pausar jingle'},
- en:{titulo:'Trapo Limpieza | Industrial rags from Q5 a pound',color:'Color',blanco:'White',lb1:'pound',lbs:'pounds',lalb:'per pound',gratis:'Free',conf:'To be confirmed',aparte:'Separate',
+ en:{titulo:'Trapo Limpieza | Industrial rags, available on Amazon',color:'Color',blanco:'White',lb1:'pound',lbs:'pounds',lalb:'per pound',gratis:'Free',conf:'To be confirmed',aparte:'Separate',
   nG:'Free delivery within the Guatemala City metro area.',nF:f=>`Add ${f} ${f===1?'pound':'pounds'} and delivery is free.`,pide:'Order',nC:'Delivery outside the metro area, within the capital.',nI:'Your carrier charges for shipping: Cargo Expreso, Guatex or the one you prefer.',nV:'Enter how many pounds you need.',
   mG:'free (Guatemala City metro area)',mF:'to be confirmed (Guatemala City metro area)',mC:' (within the capital)',mI:'rest of the country, by carrier',
   hola:"Hi, I'd like to place this order:",de:'of',prod:'Product',env:'Delivery',nom:'Name',abierto:'Open now',cerrado:'Closed now. Leave your order on WhatsApp.',
@@ -557,10 +622,20 @@ function rotula(){PRODUCTOS.forEach(p=>{const d=D[L],i=$(`[name=p][value=${p.id}
   i.closest('.prod').querySelector('img').alt=L==='en'?p.altEn:p.alt})}
 alCambiar.push(rotula,pinta);
 
+/* ficha de Amazon */
+$$('[data-amz]').forEach(a=>a.href=AMAZON.url);
+if(AMAZON.titulo)$('#amz-h').textContent=AMAZON.titulo;
+if(AMAZON.descripcion)$('#amz-d').textContent=AMAZON.descripcion;
+if(AMAZON.precio){const p=$('#amz-p');p.hidden=false;p.textContent=AMAZON.precio;p.insertAdjacentHTML('beforeend',`<small>Amazon price${AMAZON.fecha?' as of '+AMAZON.fecha:''}. It may change.</small>`);$('#m-p').textContent=AMAZON.precio}
+if(AMAZON.detalles.length){const u=$('#amz-l');u.hidden=false;AMAZON.detalles.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)})}
+/* la franja del hero deja elegido ese tipo en la calculadora */
+$$('[data-ir]').forEach(a=>{const p=PRODUCTOS.find(x=>x.id===a.dataset.ir);a.querySelector('span').textContent=`Desde ${Q(p.p)} la libra`;
+  a.addEventListener('click',()=>{$(`[name=p][value=${p.id}]`).checked=true;pinta()})});
+
 /* barra móvil: aparece tras el hero, se esconde cuando la boleta está a la vista */
-const vis={h:true,b:false,f:false},bar=$('#barra');
-const obs=(el,k)=>new IntersectionObserver(([x])=>{vis[k]=x.isIntersecting;bar.classList.toggle('ver',!vis.h&&!vis.b&&!vis.f)}).observe(el);
-obs($('.hero'),'h');obs($('#boleta'),'b');obs($('#contacto'),'f');
+const vis={h:true,b:false,a:false,f:false},bar=$('#barra');
+const obs=(el,k)=>new IntersectionObserver(([x])=>{vis[k]=x.isIntersecting;bar.classList.toggle('ver',!vis.h&&!vis.b&&!vis.a&&!vis.f)}).observe(el);
+obs($('.hero'),'h');obs($('#boleta'),'b');obs($('#amazon'),'a');obs($('#contacto'),'f');
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ya');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.en').forEach(e=>io.observe(e));
 
