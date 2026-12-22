@@ -36,6 +36,11 @@
   --vidrio:oklch(24% .05 250 / .8);
   --vidrio-nav:oklch(22% .045 250 / .93);
   --vidrio-borde:oklch(99% .002 240 / .24);
+  --wa:oklch(77% .2 150);
+  --wa-2:oklch(71% .19 150);
+  --verde:oklch(33% .07 160);
+  --verde-claro:oklch(94% .035 155);
+  --velo:oklch(16% .03 250 / .62);
   --foco:oklch(84% .17 88);
   --display:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
   --cuerpo:"Archivo",system-ui,sans-serif;
@@ -56,7 +61,7 @@ p{margin:0;text-wrap:pretty}
 a{color:inherit}
 img{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--foco);outline-offset:3px;border-radius:var(--r-s)}
-.claro :focus-visible{outline-color:var(--azul)}.claro .boleta :focus-visible{outline-color:var(--foco)}
+.claro :focus-visible{outline-color:var(--azul)}
 .saltar{position:absolute;left:-999px;top:0;z-index:99;background:var(--cinta);color:var(--cinta-tinta);padding:var(--s3) var(--s4)}
 .saltar:focus{left:var(--s4);top:var(--s4)}
 
@@ -65,6 +70,12 @@ img{display:block;max-width:100%}
 .bt:active{transform:translateY(1px)}
 .bt-1{background:var(--cinta);color:var(--cinta-tinta)}
 .bt-1:hover{background:var(--cinta-2);color:var(--cinta-tinta)}
+.bt-wa{background:var(--wa);color:var(--tinta)}
+.bt-wa:hover{background:var(--wa-2);color:var(--tinta)}
+.bt-az{background:var(--azul);color:var(--blanco)}
+.bt-az:hover{background:var(--azul-hondo);color:var(--blanco)}
+.bt[disabled]{opacity:.5;cursor:not-allowed}
+.ic{width:1.25em;height:1.25em;fill:currentColor;flex:none}
 .bt-2{background:transparent;color:var(--blanco);box-shadow:inset 0 0 0 1.5px var(--vidrio-borde)}
 .bt-2:hover{background:var(--vidrio);color:var(--blanco)}
 
@@ -79,18 +90,27 @@ img{display:block;max-width:100%}
 .idioma{display:flex;background:var(--vidrio-borde);border-radius:var(--r-s);padding:3px}
 .idioma button{border:0;background:transparent;color:var(--blanco);font-weight:700;font-size:.92rem;min-width:40px;min-height:38px;border-radius:6px;padding:0}
 .idioma button[aria-pressed=true]{background:var(--blanco);color:var(--tinta)}
-.son{position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--r-s);background:transparent;color:var(--blanco)}
-.son:hover{background:var(--vidrio-borde)}
-.son .on{display:none}
-.suena .son .off{display:none}.suena .son .on{display:flex}
 .on{align-items:center;gap:3px;height:20px}
 .on i{width:3px;height:100%;border-radius:2px;background:var(--cinta);transform:scaleY(.3);animation:eq .7s ease-in-out infinite alternate}
 .on i:nth-child(2){animation-duration:.5s}.on i:nth-child(3){animation-duration:.85s}.on i:nth-child(4){animation-duration:.6s}
 @keyframes eq{to{transform:scaleY(1)}}
-@media (max-width:899px){.nav-p ul,.nav-p .bt{display:none}.nav-p .logo{width:92px}}
-@media (min-width:1200px){.nav-p{display:grid;grid-template-columns:1fr auto 1fr}.nav-p .ctl{justify-self:end}}
-@media (min-width:900px) and (max-width:1023px){.nav-p li a{padding:12px 8px}.ctl{gap:8px}}
 
+
+.nav-p li a{padding:12px clamp(8px,1vw,14px)}
+.ib{position:relative;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:var(--r-s);background:transparent;color:var(--blanco);padding:0}
+.ib .ic{width:22px;height:22px}
+.ib:hover{background:var(--vidrio-borde)}
+.busca{display:flex;align-items:center;gap:10px;min-height:46px;width:46px;justify-content:center;border:1px solid transparent;border-radius:var(--r-s);background:transparent;color:var(--blanco);padding:0;font-size:.97rem}
+.busca span{display:none}.busca .ic{width:20px;height:20px}
+.busca:hover{background:var(--vidrio-borde)}
+.car{position:relative}
+.car .cta{display:none}
+.num{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;padding:0 6px;background:var(--blanco);color:var(--tinta);font-size:.82rem;font-weight:750;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
+.num[hidden]{display:none}
+.nav-p .car{padding:0;width:48px}
+@media (max-width:1099px){.nav-p .menu-g,.nav-p .idioma,.nav-p .az{display:none}.nav-p .logo{width:100px}.ctl{gap:8px}}
+@media (min-width:1100px){.nav-p .hamb{display:none}}
+@media (min-width:1240px){.busca{width:176px;justify-content:flex-start;padding:0 14px;border-color:var(--vidrio-borde)}.busca span{display:inline;color:var(--humo)}.nav-p .car{width:auto;padding:0 20px}.car .cta{display:inline}}
 /* hero: video a sangre, titular sobre el lado oscuro del taller */
 .hero{position:relative;background:var(--etiqueta);color:var(--blanco);overflow:clip;isolation:isolate;--alto:max(290px,min(90vw,44vh))}
 .limpia{position:relative;height:calc(var(--alto) + var(--nav));overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
@@ -108,10 +128,10 @@ img{display:block;max-width:100%}
 .ficha:hover{background:var(--etiqueta)}
 .ficha:active{transform:translateY(1px)}
 .ficha svg{flex:none}
+.ficha .on{display:none}.suena .ficha .on{display:flex}.suena .ficha .tri{display:none}
 .ficha .avance{position:relative;width:54px;height:4px;border-radius:2px;background:var(--vidrio-borde);overflow:hidden}
 .ficha .avance i{position:absolute;inset:0;background:var(--cinta);transform:scaleX(0);transform-origin:left}
 @media (max-width:420px){.ficha{padding:0 11px;font-size:.95rem}.ficha .avance{display:none}}
-@media (max-width:359px){.ficha{font-size:.86rem;gap:5px;padding:0 9px}#pista svg{display:none}}
 @media (min-width:900px){
   .hero{display:flex;align-items:flex-end;min-height:clamp(620px,100vh,940px)}
   .limpia{position:absolute;inset:0;height:auto}
@@ -123,6 +143,7 @@ img{display:block;max-width:100%}
   .hero-t p{font-size:1.2rem;max-width:27ch;margin:0;order:2}
   .hero-f{display:flex;align-items:center;gap:var(--s5);margin-top:var(--s5)}
   .hero-f .hero-b{flex-direction:column;flex:none}
+  .hero-f .bt{justify-content:flex-start}
   .fichas{left:auto;right:var(--lado);top:auto;bottom:calc(126px + var(--s5))}
 }
 
@@ -146,7 +167,7 @@ img{display:block;max-width:100%}
   .franja-h a:hover svg{transform:translate(3px,3px)}
 }
 
-/* cada idioma tiene su oferta: español por libra, inglés por Amazon */
+/* cada idioma tiene su oferta: español con tienda, inglés por Amazon */
 html:not([lang=en]) [data-solo=en],html[lang=en] [data-solo=es]{display:none!important}
 .amz-g{display:grid;gap:var(--s6);grid-template-columns:minmax(0,1fr)}
 .amz-g>img{width:100%;height:100%;min-height:260px;max-height:560px;object-fit:cover;border-radius:var(--r)}
@@ -158,78 +179,138 @@ html:not([lang=en]) [data-solo=en],html[lang=en] [data-solo=es]{display:none!imp
 .amz-t .bt{margin-top:var(--s5)}
 @media (min-width:900px){.amz-g{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s7)}}
 
-/* pedido */
-.pedido{padding:var(--s8) 0 var(--s8)}
-.cab{display:grid;gap:var(--s5);margin-bottom:var(--s7)}
+/* tienda */
+.tienda{padding:var(--s8) 0}
+.cab{display:grid;gap:var(--s5);margin-bottom:var(--s6)}
 .cab p{max-width:60ch;color:var(--tinta-2);font-size:1.15rem}
-.ped-g{display:grid;gap:var(--s7);grid-template-columns:minmax(0,1fr)}
-.formas{display:grid;gap:var(--s7);grid-template-columns:minmax(0,1fr);border:0;margin:0;padding:0}
-.forma h3{font-size:2.3rem}
-.forma>p{color:var(--tinta-2);margin:var(--s2) 0 var(--s4);font-size:1rem;line-height:1.45}
-.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
-.prod{position:relative;display:block;cursor:pointer;border-radius:var(--r);overflow:hidden;background:var(--blanco);box-shadow:0 0 0 1px var(--linea);transition:box-shadow .16s}
-.prod input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
-.prod .f{overflow:hidden;aspect-ratio:1/.92}
-.prod img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--salida)}
-.prod:hover img{transform:scale(1.035)}
-.prod .d{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);padding:10px 14px 12px}
-.prod .d span{font-weight:600}
-.prod .d b{font-family:var(--display);font-weight:800;font-size:1.85rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.prod .ok{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:var(--cinta);color:var(--cinta-tinta);display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .14s,transform .28s var(--salida)}
-.prod:has(input:checked){box-shadow:0 0 0 3px var(--azul)}
-.prod:has(input:checked) .ok{opacity:1;transform:none}
-.prod:has(input:focus-visible){outline:3px solid var(--azul);outline-offset:5px}
-@media (min-width:768px){.formas{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}.forma{display:grid;grid-template-rows:auto 1fr auto}.par{grid-template-columns:minmax(0,1fr);gap:var(--s4)}}
-@media (min-width:1100px){.ped-g{grid-template-columns:minmax(0,1fr) 384px;gap:var(--s6);align-items:start}.boleta .zona label{min-height:36px}.boleta .sumas .tot dd{font-size:3.1rem}}
-@media (min-width:1100px) and (min-height:860px){.boleta{position:sticky;top:calc(var(--nav) + 20px)}}
+.filtros{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s5)}
+.filtros button{min-height:46px;padding:0 20px;border-radius:var(--r-s);border:1px solid var(--linea);background:var(--blanco);color:var(--tinta);font-weight:650}
+.filtros button:hover{border-color:var(--azul)}
+.filtros button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:var(--blanco)}
+.rej{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.pro{display:flex;flex-direction:column;background:var(--blanco);border-radius:var(--r);box-shadow:0 0 0 1px var(--linea);overflow:hidden;scroll-margin-top:calc(var(--nav) + 24px)}
+.pro.halla{animation:halla 1.8s var(--salida)}
+@keyframes halla{0%,60%{box-shadow:0 0 0 4px var(--cinta)}100%{box-shadow:0 0 0 1px var(--linea)}}
+.pro .f{aspect-ratio:1/.86;overflow:hidden}
+.pro .f img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--salida)}
+.pro:hover .f img{transform:scale(1.035)}
+.pro .c{display:flex;flex-direction:column;gap:12px;padding:14px;flex:1}
+.pro h3{font-size:clamp(1.7rem,2.3vw,2.2rem)}
+.pro .t{color:var(--tinta-2);line-height:1.45;font-size:.98rem;flex:1}
+.pre{font-family:var(--display);font-weight:850;font-size:clamp(2rem,2.7vw,2.7rem);line-height:.9;font-variant-numeric:tabular-nums}
+.pre small{font-family:var(--cuerpo);font-weight:500;font-size:.95rem;color:var(--tinta-2)}
+.pesos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:0;padding:0;margin:0}
+.pesos label{position:relative}
+.pesos input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.pesos span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:var(--r-s);box-shadow:inset 0 0 0 1px var(--linea);font-weight:650;font-size:.97rem;white-space:nowrap}
+.pesos label:hover span{box-shadow:inset 0 0 0 1px var(--azul)}
+.pesos input:checked+span{background:var(--azul-claro);box-shadow:inset 0 0 0 2px var(--azul)}
+.pesos input:focus-visible+span{outline:3px solid var(--azul);outline-offset:2px}
+.pro .bt{width:100%;padding:0 10px;min-height:50px}
+.sub-t{display:flex;justify-content:space-between;font-size:.97rem;color:var(--tinta-2)}
+.sub-t b{color:var(--tinta);font-variant-numeric:tabular-nums}
+.tnota{margin-top:var(--s5);color:var(--tinta-2)}
+@media (max-width:480px){.pro .t{display:none}.pro .c{padding:12px}.pesos span i{display:none}.pro .bt .ic{display:none}}
+@media (min-width:768px){.rej{gap:var(--s5)}.pro .c{padding:20px 22px 22px;gap:16px}}
+@media (min-width:1000px){.rej{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pesos span i{font-style:normal}
 
-
-/* boleta = la etiqueta negra de la bolsa */
-.boleta{background:var(--etiqueta);color:var(--blanco);border-radius:var(--r);overflow:hidden}
-.bol-c{padding:20px 22px 18px}
-.bol-p{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);padding-bottom:14px;border-bottom:1px solid var(--etiqueta-linea)}
-.bol-p h3{font-size:2.1rem}
-.bol-p span{color:var(--humo);white-space:nowrap;font-size:.97rem}
-.bol fieldset,.boleta fieldset{border:0;padding:0;margin:16px 0 0}
-.boleta legend,.boleta .lb{float:none;font-size:1rem;font-weight:650;margin:0 0 8px;display:block}
-.lbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 116px;gap:6px}
-.chip{position:relative;display:block}
-.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.chip span{display:grid;place-items:center;min-height:46px;border-radius:var(--r-s);background:var(--etiqueta-2);font-family:var(--display);font-weight:750;font-size:1.5rem;transition:background-color .14s}
-.chip:hover span{background:var(--etiqueta-linea)}
-.chip input:checked+span{background:var(--cinta);color:var(--cinta-tinta)}
-.chip input:focus-visible+span{outline:3px solid var(--foco);outline-offset:2px}
-.paso{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;background:var(--etiqueta-2);border-radius:var(--r-s);overflow:hidden}
-.paso button{border:0;background:transparent;color:var(--blanco);font-size:1.25rem;font-weight:600;padding:0;min-height:46px}
-.paso button:hover{background:var(--etiqueta-linea)}
-.paso button:active{background:var(--azul)}
-.paso input{width:100%;border:0;background:transparent;color:var(--blanco);text-align:center;font-weight:700;font-size:1.0625rem;-moz-appearance:textfield;appearance:textfield;border-radius:0}
+/* cajones: carrito, menú, buscador y foto ampliada */
+html:has(dialog[open]){overflow:hidden}
+dialog{border:0;padding:0;color:var(--tinta);max-width:none;max-height:none}
+dialog::backdrop{background:var(--velo);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.cajon{position:fixed;inset:0 0 0 auto;margin:0;width:min(470px,100vw);height:100dvh;background:var(--blanco)}
+.cajon[open]{display:flex;flex-direction:column;animation:entra .38s var(--salida)}
+@keyframes entra{from{transform:translateX(60px);opacity:0}}
+.caj-h{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--linea)}
+.caj-h h2{font-size:2.3rem}
+.caj-h .ib{color:var(--tinta)}.caj-h .ib:hover{background:var(--azul-claro)}
+.caj-c{flex:1;overflow-y:auto;padding:20px 22px;overscroll-behavior:contain}
+.caj-p{border-top:1px solid var(--linea);padding:16px 22px 20px;background:var(--papel)}
+.vacio{display:grid;gap:var(--s4);justify-items:start;padding:var(--s6) 0;font-size:1.1rem}
+.meta{background:var(--azul-claro);border-radius:var(--r-s);padding:12px 14px;margin-bottom:18px;font-size:.98rem;line-height:1.4}
+.meta div{height:6px;border-radius:3px;background:var(--blanco);margin-top:9px;overflow:hidden}
+.meta i{display:block;height:100%;background:var(--azul);transform-origin:left;transition:transform .5s var(--salida)}
+.lin{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--linea);align-items:start}
+.lin img{width:78px;height:78px;object-fit:cover;border-radius:var(--r-s);grid-row:span 2}
+.lin strong{font-weight:700;line-height:1.25}.lin strong small{display:block;font-weight:450;color:var(--tinta-2);font-size:.92rem}
+.lin b{font-variant-numeric:tabular-nums}
+.lin .ib{width:44px;height:44px;color:var(--tinta-2)}.lin .ib:hover{background:var(--azul-claro);color:var(--tinta)}.lin .ib .ic{width:18px;height:18px}
+.paso{display:grid;grid-template-columns:44px 58px 44px;width:max-content;border:1px solid var(--linea);border-radius:var(--r-s);overflow:hidden}
+.paso button{border:0;background:transparent;min-height:42px;font-size:1.3rem;font-weight:600;padding:0;color:var(--tinta)}
+.paso button:hover{background:var(--azul-claro)}
+.paso input{width:100%;border:0;text-align:center;font-weight:700;background:transparent;color:var(--tinta);-moz-appearance:textfield;appearance:textfield;padding:0}
 .paso input::-webkit-inner-spin-button{display:none}
 .paso :focus-visible{outline-offset:-3px}
-.zona{display:grid;gap:2px}
-.zona label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;line-height:1.25;font-size:1rem}
-.zona input{accent-color:var(--cinta);width:20px;height:20px;flex:none;margin:0}
-.boleta .txt{width:100%;min-height:46px;border-radius:var(--r-s);border:1px solid var(--etiqueta-linea);background:var(--etiqueta-2);color:var(--blanco);padding:0 14px;font-size:1rem}
-.boleta .txt::placeholder{color:var(--humo)}
-.boleta .txt:hover{border-color:var(--humo)}
-.sumas{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--etiqueta-linea);display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.zona{border:0;padding:0;margin:20px 0 0;display:grid;gap:2px}
+.zona legend{float:none;font-size:1.05rem;font-weight:700;margin:0 0 6px}
+.zona label{display:flex;align-items:center;gap:11px;min-height:44px;cursor:pointer;line-height:1.3}
+.zona label span{flex:1}.zona label b{font-weight:650}
+.zona input{accent-color:var(--azul);width:20px;height:20px;flex:none;margin:0}
+.lb{display:block;font-weight:650;margin:14px 0 6px}
+.txt{width:100%;min-height:50px;border-radius:var(--r-s);border:1px solid var(--linea);background:var(--blanco);color:var(--tinta);padding:0 14px;font-size:1rem;font-family:inherit}
+textarea.txt{padding:12px 14px;min-height:104px;resize:vertical;line-height:1.5}
+.txt:hover{border-color:var(--azul)}
+.sumas{margin:0 0 14px;display:grid;gap:3px;font-variant-numeric:tabular-nums}
 .sumas div{display:flex;justify-content:space-between;gap:var(--s4)}
-.sumas dt{font-weight:400;color:var(--humo)}.sumas dd{margin:0;font-weight:650;text-align:right}
-.sumas .tot{align-items:end;margin-top:4px}
-.sumas .tot dt{color:var(--blanco);font-weight:650;padding-bottom:5px}
-.sumas .tot dd{font-family:var(--display);font-weight:850;font-size:3.5rem;line-height:.9;color:var(--cinta)}
-.nota{min-height:3em;font-size:.95rem;line-height:1.45;color:var(--humo);margin:6px 0 10px}
-.nota button{border:0;background:none;padding:0;color:var(--cinta);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.boleta .bt{width:100%}
-.franja{background:var(--humo);color:var(--etiqueta);text-align:center;font-weight:700;font-size:.97rem;padding:9px 12px}
+.sumas dt{font-weight:450;color:var(--tinta-2)}.sumas dd{margin:0;font-weight:650}
+.sumas .tot{align-items:end;margin-top:2px}.sumas .tot dt{color:var(--tinta);font-weight:700;padding-bottom:3px}
+.sumas .tot dd{font-family:var(--display);font-weight:850;font-size:2.9rem;line-height:.9}
+.caj-p .bt{width:100%}.caj-p p{font-size:.93rem;color:var(--tinta-2);margin-top:10px;text-align:center}
+@media (max-height:700px){.caj-h{padding:10px 22px}.caj-p{padding:10px 22px 12px}.caj-p p{display:none}}
+#menu{background:var(--azul-hondo);color:var(--blanco)}
+#menu .caj-h{border-color:var(--vidrio-borde)}#menu .caj-h .ib{color:var(--blanco)}#menu .caj-h .ib:hover{background:var(--vidrio-borde)}
+#menu .logo{width:108px;height:auto}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li a{display:block;padding:12px 0;font-family:var(--display);font-style:italic;font-weight:850;font-size:2.2rem;line-height:1;text-decoration:none;border-bottom:1px solid var(--vidrio-borde)}
+#menu .caj-p{background:transparent;border-color:var(--vidrio-borde);display:grid;gap:12px}
+#menu .idioma{justify-self:start}#menu .idioma button{min-width:92px;min-height:44px;font-size:1rem}
+#buscar{position:fixed;inset:0 0 auto;margin:0 auto;top:clamp(0px,9vh,96px);width:min(720px,100vw);max-height:min(640px,88dvh);border-radius:var(--r);overflow:hidden;background:var(--blanco)}
+#buscar[open]{display:flex;flex-direction:column;animation:baja .3s var(--salida)}
+@keyframes baja{from{transform:translateY(-16px);opacity:0}}
+.bus-h{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 20px;border-bottom:1px solid var(--linea)}
+.bus-h .ic{width:22px;height:22px;color:var(--azul)}
+.bus-h input{flex:1;border:0;min-height:56px;font-size:1.2rem;color:var(--tinta);background:transparent}
+.bus-h input::-webkit-search-cancel-button{display:none}.bus-h input:focus{outline:0}.bus-h:focus-within{box-shadow:inset 0 -3px 0 var(--azul)}
+.bus-h .ib{color:var(--tinta)}.bus-h .ib:hover{background:var(--azul-claro)}
+#res{overflow-y:auto;padding:10px}
+#res a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:9px 12px;border-radius:var(--r-s);text-decoration:none}
+#res a:hover,#res a:focus-visible{background:var(--azul-claro)}
+#res img,#res .pi{width:56px;height:56px;border-radius:var(--r-s);object-fit:cover}
+#res .pi{display:grid;place-items:center;background:var(--papel);color:var(--azul)}
+#res small{display:block;color:var(--tinta-2);font-size:.93rem}#res b{font-variant-numeric:tabular-nums}
+#res p{padding:18px 12px;color:var(--tinta-2)}
+#foto{position:fixed;inset:0;margin:auto;width:min(1200px,94vw);background:transparent;overflow:visible}
+#foto img{width:100%;max-height:82dvh;object-fit:contain}
+#foto .ib{position:absolute;right:0;top:-56px;background:var(--vidrio)}
+
+@media (max-width:767px){.mos figure:last-child{grid-column:1/-1}}
+@media (max-width:359px){.con .con-t .bt-wa{padding:0 14px;font-size:1rem}}
+
+/* flotantes */
+.flota{position:fixed;z-index:38;right:18px;bottom:18px;display:grid;justify-items:end;gap:10px;pointer-events:none}
+.flota>*{pointer-events:auto}
+.wa-f{display:none}.lejos .wa-f{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--wa);color:var(--tinta);box-shadow:0 8px 24px var(--velo);transition:background-color .18s}
+.wa-f:hover{background:var(--wa-2)}.wa-f .ic{width:30px;height:30px}
+.ritmo{display:none}
+.suena.lejos .ritmo{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border-radius:var(--r-s);border:1px solid var(--vidrio-borde);background:var(--vidrio-nav);color:var(--blanco);font-weight:650}
+.aviso{position:fixed;z-index:60;left:50%;top:calc(var(--nav) + 16px);transform:translate(-50%,-24px);opacity:0;visibility:hidden;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;border-radius:var(--r-s);background:var(--etiqueta);color:var(--blanco);width:max-content;max-width:calc(100vw - 32px);box-shadow:0 14px 40px var(--velo);transition:transform .35s var(--salida),opacity .2s,visibility .35s}
+.aviso.ver{transform:translate(-50%,0);opacity:1;visibility:visible}
+.aviso button{border:0;min-height:44px;padding:0 16px;border-radius:var(--r-s);background:var(--cinta);color:var(--cinta-tinta);font-weight:700;white-space:nowrap}
+.barra-c{display:none}
+@media (max-width:1099px){.con-carro.lejos .barra-c{position:fixed;z-index:39;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:8px 8px 8px 18px;border:1px solid var(--vidrio-borde);border-radius:16px;background:var(--vidrio-nav);color:var(--blanco);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.barra-c b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1}.barra-c span{font-size:.93rem}
+.con-carro.lejos .flota{bottom:88px}}
 
 /* usos */
 .usos{background:var(--etiqueta);color:var(--blanco);padding:var(--s8) 0}
 .usos .cab p{color:var(--humo)}
 .mos{display:grid;gap:var(--s3);grid-template-columns:repeat(2,minmax(0,1fr))}
-.mos figure{position:relative;margin:0;overflow:hidden;border-radius:var(--r);height:210px}
+.mos figure{position:relative;margin:0;cursor:zoom-in;overflow:hidden;border-radius:var(--r);height:210px}
 .mos .an{grid-column:1/-1;height:250px}
-.mos img{width:100%;height:100%;object-fit:cover}
+.mos button{position:absolute;inset:0;z-index:2;border:0;background:transparent;border-radius:var(--r);cursor:zoom-in}
+.mos figure:hover img{transform:scale(1.03)}
+.mos img{transition:transform .8s var(--salida);width:100%;height:100%;object-fit:cover}
 .mos figure::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(to top,oklch(16% .02 250 / .88),oklch(16% .02 250 / 0))}
 .mos figcaption{position:absolute;z-index:1;left:18px;bottom:12px;font-family:var(--display);font-style:italic;font-weight:850;font-size:clamp(2.3rem,5vw,4.4rem);line-height:.9}
 .tamb{margin-top:var(--s5);font-size:1.15rem;color:var(--humo)}
@@ -246,13 +327,20 @@ html:not([lang=en]) [data-solo=en],html[lang=en] [data-solo=es]{display:none!imp
 .ruta p{max-width:46ch}
 @media (min-width:768px){.ruta{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;column-gap:var(--s7)}.ruta b{grid-row:span 2}.ruta h3{align-self:end}.ruta p{align-self:start}}
 
-/* reuso */
-.reu{background:var(--azul-claro)}
-.reu-g{display:grid;grid-template-columns:minmax(0,1fr)}
-.reu-g img{width:100%;height:100%;min-height:300px;max-height:640px;object-fit:cover}
-.reu-t{padding:var(--s7) 1.25rem var(--s8)}
-.reu-t p{margin-top:var(--s5);max-width:48ch;font-size:1.15rem}
-@media (min-width:900px){.reu-g{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch}.reu-t{padding:var(--s9) var(--lado) var(--s9) var(--s8);align-self:center}}
+/* medio ambiente */
+.amb{background:var(--verde-claro);padding:var(--s8) 0}
+.amb-g{display:grid;gap:var(--s6);grid-template-columns:minmax(0,1fr)}
+.amb h2{color:var(--verde)}
+.amb-t>p{margin-top:var(--s5);max-width:52ch;font-size:1.18rem}
+.amb-f{display:grid;gap:var(--s4);align-content:start}
+.amb-f img{width:100%;border-radius:var(--r);object-fit:cover;aspect-ratio:4/3}
+.amb-f img+img{aspect-ratio:16/9}
+.raz{list-style:none;margin:var(--s6) 0 0;padding:0}
+.raz li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 18px;padding:18px 0;border-top:1px solid var(--verde)}
+.raz .ic{width:30px;height:30px;color:var(--verde);grid-row:span 2;margin-top:2px}
+.raz h3{font-family:var(--cuerpo);font-style:normal;font-weight:700;font-size:1.2rem;line-height:1.3;letter-spacing:0}
+.raz p{max-width:56ch}
+@media (min-width:1000px){.amb-g{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s8)}.amb-f{position:sticky;top:calc(var(--nav) + 28px)}}
 
 /* clientes */
 .cli{background:var(--blanco);padding:var(--s7) 0}
@@ -264,181 +352,163 @@ html:not([lang=en]) [data-solo=en],html[lang=en] [data-solo=es]{display:none!imp
 .cli .alto img{height:84px}
 @media (min-width:900px){.cli-g{grid-template-columns:minmax(0,1fr) auto}}
 
-/* cierre */
-.fin{background:var(--azul-hondo);color:var(--blanco);padding:var(--s8) 0 var(--s5)}
-.fin-g{display:grid;gap:var(--s7);grid-template-columns:minmax(0,1fr)}
-.fin h2{font-size:clamp(3.6rem,9vw,8.4rem);line-height:.84}
-.fin .hero-b{margin-top:var(--s6)}
-.dat{display:grid;gap:var(--s5);align-content:end;font-size:1.08rem}
-.dat a{text-underline-offset:4px;text-decoration-thickness:1px}
-.dat strong{display:block;font-weight:700}
-.abre{display:inline-flex;align-items:center;gap:8px;font-weight:700}
-.abre i{width:10px;height:10px;border-radius:50%;background:var(--humo)}
-.abre.si i{background:var(--cinta)}
-.pie{margin-top:var(--s8);padding-top:var(--s4);border-top:1px solid var(--vidrio-borde);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);justify-content:space-between;color:var(--humo);font-size:.95rem}
-.pie .rd{display:flex;gap:var(--s4)}
-.pie a{white-space:nowrap}
-@media (min-width:900px){.fin-g{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
-
-/* barra móvil */
-.barra{position:fixed;z-index:39;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:8px 8px 8px 16px;border-radius:16px;background:var(--vidrio);border:1px solid var(--vidrio-borde);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);color:var(--blanco);transform:translateY(140%);visibility:hidden;transition:transform .4s var(--salida),visibility .4s}
-.barra.ver{transform:none;visibility:visible}
-.barra div{line-height:1.15;font-size:.92rem}
-.barra b{display:block;font-family:var(--display);font-size:1.75rem;line-height:1;font-variant-numeric:tabular-nums}
-.barra .bt{min-height:46px;padding:0 18px}
-@media (min-width:1100px){.barra{display:none}}
+/* contacto */
+.con{background:var(--azul-hondo);color:var(--blanco);padding:var(--s8) 0 0}
+.con-g{display:grid;gap:var(--s7);grid-template-columns:minmax(0,1fr)}
+.con h2{font-size:clamp(3.4rem,8vw,7.4rem);line-height:.86}
+.con-t>p{margin-top:var(--s5);font-size:1.2rem;max-width:40ch}
+.con .hero-b{margin-top:var(--s6)}
+.con .bt-wa{min-height:62px;padding:0 28px;font-size:1.15rem}
+.con .bt-2{min-height:62px}
+.form{background:var(--blanco);color:var(--tinta);border-radius:var(--r);padding:clamp(22px,3vw,36px)}
+.form h3{font-size:2.3rem;margin-bottom:var(--s2)}
+.form .dos{display:grid;gap:0 16px;grid-template-columns:minmax(0,1fr)}
+.form .bt{width:100%;margin-top:20px;min-height:56px}
+.form :focus-visible{outline-color:var(--azul)}
+.dat{margin:var(--s8) 0 0;border-top:1px solid var(--vidrio-borde);display:grid;grid-template-columns:minmax(0,1fr);font-style:normal}
+.dat>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 14px;padding:26px 0;border-bottom:1px solid var(--vidrio-borde)}
+.dat .ic{color:var(--cinta);width:22px;height:22px;margin-top:3px}
+.dat strong{display:block;font-weight:700;font-size:1.1rem}
+.dat a{text-underline-offset:4px;text-decoration-thickness:1px;display:inline-block;padding:3px 0}
+.abre{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-top:4px}
+.abre i{width:10px;height:10px;border-radius:50%;background:var(--humo)}.abre.si i{background:var(--wa)}
+.pie{padding:22px 0 26px;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);justify-content:space-between;color:var(--humo);font-size:.95rem}
+.pie .rd{display:flex;gap:var(--s4)}.pie a{white-space:nowrap}
+@media (max-width:1099px){.pie{padding-bottom:96px}}
+@media (min-width:640px){.form .dos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){.dat{grid-template-columns:1.2fr 1fr 1.2fr}.dat>div{padding:32px 32px 32px 0;border-bottom:0}.dat>div+div{border-left:1px solid var(--vidrio-borde);padding-left:32px}.pie{border-top:1px solid var(--vidrio-borde)}}
+@media (min-width:1000px){.con-g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
 
 /* entrada al hacer scroll: solo fotos */
 .js .en{opacity:0;transform:translateY(26px)}
 .js .en.ya{opacity:1;transform:none;transition:opacity .6s,transform .8s var(--salida)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}.js .en{opacity:1;transform:none}.prod:hover img{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}.js .en{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<a class="saltar" data-solo="es" href="#pedido" data-t="t0">Ir al pedido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></symbol><symbol id="i-lupa" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></symbol><symbol id="i-carro" viewBox="0 0 16 16"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></symbol><symbol id="i-menu" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></symbol><symbol id="i-x" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></symbol><symbol id="i-tel" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/></symbol><symbol id="i-geo" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/></symbol><symbol id="i-reloj" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/></symbol><symbol id="i-basura" viewBox="0 0 16 16"><path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/></symbol><symbol id="i-play" viewBox="0 0 16 16"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/></symbol><symbol id="i-recicla" viewBox="0 0 16 16"><path d="M9.302 1.256a1.5 1.5 0 0 0-2.604 0l-1.704 2.98a.5.5 0 0 0 .869.497l1.703-2.981a.5.5 0 0 1 .868 0l2.54 4.444-1.256-.337a.5.5 0 1 0-.26.966l2.415.647a.5.5 0 0 0 .613-.353l.647-2.415a.5.5 0 1 0-.966-.259l-.333 1.242zM2.973 7.773l-1.255.337a.5.5 0 1 1-.26-.966l2.416-.647a.5.5 0 0 1 .612.353l.647 2.415a.5.5 0 0 1-.966.259l-.333-1.242-2.545 4.454a.5.5 0 0 0 .434.748H5a.5.5 0 0 1 0 1H1.723A1.5 1.5 0 0 1 .421 12.24zm10.89 1.463a.5.5 0 1 0-.868.496l1.716 3.004a.5.5 0 0 1-.434.748h-5.57l.647-.646a.5.5 0 1 0-.708-.707l-1.5 1.5a.5.5 0 0 0 0 .707l1.5 1.5a.5.5 0 1 0 .708-.707l-.647-.647h5.57a1.5 1.5 0 0 0 1.302-2.244z"/></symbol><symbol id="i-gota" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M7.21.8C7.69.295 8 0 8 0q.164.544.371 1.038c.812 1.946 2.073 3.35 3.197 4.6C12.878 7.096 14 8.345 14 10a6 6 0 0 1-12 0C2 6.668 5.58 2.517 7.21.8m.413 1.021A31 31 0 0 0 5.794 3.99c-.726.95-1.436 2.008-1.96 3.07C3.304 8.133 3 9.138 3 10c0 0 2.5 1.5 5 .5s5-.5 5-.5c0-1.201-.796-2.157-2.181-3.7l-.03-.032C9.75 5.11 8.5 3.72 7.623 1.82z"/> <path fill-rule="evenodd" d="M4.553 7.776c.82-1.641 1.717-2.753 2.093-3.13l.708.708c-.29.29-1.128 1.311-1.907 2.87z"/></symbol><symbol id="i-escudo" viewBox="0 0 16 16"><path d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56"/> <path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0"/></symbol><symbol id="i-nube" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M3.112 5.112a3 3 0 0 0-.17.613C1.266 6.095 0 7.555 0 9.318 0 11.366 1.708 13 3.781 13H11l-1-1H3.781C2.231 12 1 10.785 1 9.318c0-1.365 1.064-2.513 2.46-2.666l.446-.05v-.447q0-.113.018-.231zm2.55-1.45-.725-.725A5.5 5.5 0 0 1 8 2c2.69 0 4.923 2 5.166 4.579C14.758 6.804 16 8.137 16 9.773a3.2 3.2 0 0 1-1.516 2.711l-.733-.733C14.498 11.378 15 10.626 15 9.773c0-1.216-1.02-2.228-2.313-2.228h-.5v-.5C12.188 4.825 10.328 3 8 3c-.875 0-1.678.26-2.339.661z"/> <path d="m13.646 14.354-12-12 .708-.708 12 12z"/></symbol><symbol id="i-caja" viewBox="0 0 16 16"><path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2zm3.564 1.426L5.596 5 8 5.961 14.154 3.5zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464z"/></symbol></svg>
+<a class="saltar" href="#contenido" data-en="Skip to content">Ir al contenido</a>
 
 <header class="nav-p">
-  <a href="#inicio" aria-label="Trapo Limpieza, inicio" data-a="aria-label:a0"><img class="logo" src="assets/img/logo.webp" width="520" height="285" alt="Trapo Limpieza"></a>
-  <nav aria-label="Principal" data-a="aria-label:a1"><ul>
+  <a href="#inicio" aria-label="Trapo Limpieza, inicio" data-en-aria-label="Trapo Limpieza, home"><img class="logo" src="assets/img/logo.webp" width="520" height="285" alt="Trapo Limpieza"></a>
+  <nav class="menu-g" aria-label="Principal" data-en-aria-label="Main"><ul>
+    <li data-solo="es"><a href="#productos">Productos</a></li>
     <li data-solo="en"><a href="#amazon">Product</a></li>
-    <li data-solo="es"><a href="#pedido" data-t="t1">Precios</a></li>
-    <li><a href="#usos" data-t="t2">Usos</a></li>
-    <li data-solo="es"><a href="#envios" data-t="t3">Envíos</a></li>
-    <li><a href="#contacto" data-t="t4">Contacto</a></li>
+    <li><a href="#galeria" data-en="Gallery">Galería</a></li>
+    <li data-solo="es"><a href="#envios">Envíos</a></li>
+    <li><a href="#ambiente" data-en="Environment">Medio ambiente</a></li>
+    <li><a href="#contacto" data-en="Contact">Contacto</a></li>
   </ul></nav>
   <div class="ctl">
-    <button class="son" id="son" type="button" aria-label="Escuchar el jingle"><svg class="off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg><span class="on" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    <button class="busca" type="button" data-abre="buscar" aria-label="Buscar" data-en-aria-label="Search"><svg class="ic" aria-hidden="true"><use href="#i-lupa"/></svg><span data-en="Search">Buscar</span></button>
     <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" lang="es" aria-label="Español" aria-pressed="true">ES</button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
-    <a data-solo="es" class="bt bt-1" href="#pedido" data-t="armar">Armar pedido</a>
-    <a class="bt bt-1" data-amz target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP" data-solo="en">Buy on Amazon</a>
+    <button class="bt bt-1 car" type="button" data-solo="es" data-abre="carrito" aria-label="Abrir carrito"><svg class="ic" aria-hidden="true"><use href="#i-carro"/></svg><span class="cta">Carrito</span><span class="num" data-num hidden></span></button>
+    <a class="bt bt-1 az" data-amz data-solo="en" target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP">Buy on Amazon</a>
+    <button class="ib hamb" type="button" data-abre="menu" aria-label="Abrir menú" data-en-aria-label="Open menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<main>
+<main id="contenido">
 <section class="hero" id="inicio">
   <div class="limpia" id="limpia">
-    <video id="vid" src="assets/video/hero.mp4" poster="assets/img/hero-poster.webp" muted loop playsinline preload="auto" aria-label="Un mecánico limpia la grasa de un motor con un trapo blanco" data-a="aria-label:a2"></video>
+    <video id="vid" src="assets/video/hero.mp4" poster="assets/img/hero-poster.webp" muted loop playsinline preload="auto" aria-label="Un mecánico limpia la grasa de un motor con un trapo blanco" data-en-aria-label="A mechanic wipes grease off an engine with a white rag"></video>
     <canvas id="mugre" aria-hidden="true"></canvas>
   </div>
   <div class="hero-t">
-    <h1 data-t="h1">Trapo industrial desde <b>Q5 la libra</b></h1>
+    <h1 data-en="Industrial rags built <b>for grease</b>">Trapo industrial desde <b>Q5 la libra</b></h1>
     <div class="hero-f">
-      <p data-t="hp">A granel, ordenado o wipe. Pide 20 libras o más y el envío va gratis en el Área Metropolitana.</p>
+      <p data-en="For the garage, the print shop and the plant. Made in Guatemala, available on Amazon.">A granel, ordenado o wipe. Pide 20 libras o más y el envío va gratis en el Área Metropolitana.</p>
       <div class="hero-b">
-        <a class="bt bt-1" data-solo="es" href="#pedido">Calcular mi pedido</a>
-        <a class="bt bt-2" data-solo="es" href="tel:+50222515399">Llamar 2251-5399</a>
-        <a class="bt bt-1" data-amz target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP" data-solo="en">Buy on Amazon</a>
-        <a class="bt bt-2" data-solo="en" href="#usos">See it at work</a>
+        <a class="bt bt-1" data-solo="es" href="#productos"><svg class="ic" aria-hidden="true"><use href="#i-carro"/></svg>Comprar ahora</a>
+        <a class="bt bt-1" data-amz data-solo="en" target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP">Buy on Amazon</a>
+        <a class="bt bt-wa" data-wa target="_blank" rel="noopener" href="#"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Message us">Escríbenos</span></a>
       </div>
     </div>
   </div>
   <div class="fichas">
-    <button class="ficha" id="jin" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg><span id="jin-t"></span><span class="avance" aria-hidden="true"><i id="ava"></i></span></button>
-    <button class="ficha" id="pista" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c4-5 7 5 11 0s5-2 7-3M3 14c4-5 7 5 11 0s5-2 7-3M3 20c4-5 7 5 11 0s5-2 7-3"/></svg><span></span></button>
+    <button class="ficha" id="jin" type="button" aria-pressed="false"><svg class="ic tri" aria-hidden="true"><use href="#i-play"/></svg><span class="on" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="jin-t"></span><span class="avance" aria-hidden="true"><i id="ava"></i></span></button>
   </div>
   <nav class="franja-h" data-solo="es" aria-label="Tipos de trapo">
-    <a href="#pedido" data-ir="granel-color"><b>A granel</b><span>Desde Q5.00 la libra</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
-    <a href="#pedido" data-ir="ordenado-color"><b>Ordenado</b><span>Desde Q6.50 la libra</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
-    <a href="#pedido" data-ir="wipe-color"><b>Wipe</b><span>Desde Q9.00 la libra</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
+    <a href="#productos" data-ir="granel"><b>A granel</b><span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
+    <a href="#productos" data-ir="ordenado"><b>Ordenado</b><span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
+    <a href="#productos" data-ir="wipe"><b>Wipe</b><span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
   </nav>
   <nav class="franja-h" data-solo="en" aria-label="Uses">
-    <a href="#usos"><b>Garage</b><span>Grease and engine parts</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
-    <a href="#usos"><b>Print shop</b><span>Ink and rollers</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
-    <a href="#usos"><b>Plant</b><span>Oil and machinery</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
+    <a href="#galeria"><b>Garage</b><span>Grease and engine parts</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
+    <a href="#galeria"><b>Print shop</b><span>Ink and rollers</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
+    <a href="#galeria"><b>Plant</b><span>Oil and machinery</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></a>
   </nav>
 </section>
 
-<section class="pedido claro" id="amazon" data-solo="en">
+<section class="tienda claro" id="amazon" data-solo="en">
   <div class="container-xl amz-g">
     <img src="assets/img/bolsas.webp" width="1398" height="742" alt="Three bags of rags with the Trapo Limpieza label: burgundy, black and light blue">
     <div class="amz-t"><h2 id="amz-h">Now on Amazon</h2>
       <p id="amz-d">See the current size, price and delivery options on the product page.</p>
       <div class="amz-p" id="amz-p" hidden></div><ul id="amz-l" hidden></ul>
-      <a class="bt bt-1" data-amz target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP">Buy on Amazon</a></div>
+      <a class="bt bt-1" data-amz data-solo="en" target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP">Buy on Amazon</a></div>
   </div>
 </section>
 
-<section class="pedido claro" id="pedido" data-solo="es">
-  <form class="container-xl" id="form" novalidate>
-    <div class="cab">
-      <h2 data-t="t8">Elige tu trapo. Mira el total.</h2>
-      <p data-t="t9">Precio por libra, sin tener que pedir cotización. Escoge el tipo, dinos cuántas libras y mándanos el pedido ya armado por WhatsApp.</p>
-    </div>
-    <div class="ped-g">
-      <div class="formas" role="radiogroup" aria-label="Tipo de trapo" data-a="aria-label:a3">
-        <div class="forma"><h3 data-t="t10">A granel</h3><p data-t="t11">Piezas sueltas en bolsa. El precio más bajo por libra.</p><div class="par" data-f="granel"></div></div>
-        <div class="forma"><h3 data-t="t12">Ordenado</h3><p data-t="t13">Piezas dobladas y apiladas, listas para sacar una por una.</p><div class="par" data-f="ordenado"></div></div>
-        <div class="forma"><h3>Wipe</h3><p data-t="t14">Madeja de hilaza en lugar de tela.</p><div class="par" data-f="wipe"></div></div>
-      </div>
-
-      <aside class="boleta" id="boleta" aria-label="Tu pedido" data-a="aria-label:a4">
-        <div class="bol-c">
-          <div class="bol-p"><h3 id="b-n"></h3><span id="b-u"></span></div>
-          <fieldset><legend data-t="t15">Libras</legend>
-            <div class="lbs">
-              <label class="chip"><input type="radio" name="lb" value="20" checked><span>20</span></label>
-              <label class="chip"><input type="radio" name="lb" value="50"><span>50</span></label>
-              <label class="chip"><input type="radio" name="lb" value="100"><span>100</span></label>
-              <div class="paso"><button type="button" data-d="-5" aria-label="Quitar 5 libras" data-a="aria-label:a5">−</button><input id="lb" type="number" inputmode="numeric" min="1" max="5000" value="20" aria-label="Otra cantidad de libras" data-a="aria-label:a6"><button type="button" data-d="5" aria-label="Agregar 5 libras" data-a="aria-label:a7">+</button></div>
-            </div>
-          </fieldset>
-          <fieldset><legend data-t="t16">Entrega</legend>
-            <div class="zona">
-              <label><input type="radio" name="z" value="metro" checked><span data-t="z1">Área Metropolitana</span></label>
-              <label><input type="radio" name="z" value="capital"><span data-t="z2">Fuera del área, dentro de la capital</span></label>
-              <label><input type="radio" name="z" value="interior"><span data-t="z3">Interior del país</span></label>
-            </div>
-          </fieldset>
-          <label class="lb" for="nom" style="margin-top:12px" data-t="t17">Nombre o empresa</label>
-          <input class="txt" id="nom" autocomplete="organization" placeholder="Opcional" data-a="placeholder:a8">
-          <dl class="sumas" aria-live="polite">
-            <div><dt id="s-l"></dt><dd id="s-p"></dd></div>
-            <div><dt data-t="t18">Envío</dt><dd id="s-e"></dd></div>
-            <div class="tot"><dt>Total</dt><dd id="s-t"></dd></div>
-          </dl>
-          <p class="nota" id="nota"></p>
-          <a class="bt bt-1" id="wa" target="_blank" rel="noopener" href="#" data-t="t19">Enviar por WhatsApp</a>
-        </div>
-        <div class="franja" data-t="t20">¡El trapo industrial más económico!</div>
-      </aside>
-    </div>
-  </form>
-</section>
-
-<section class="usos" id="usos">
+<section class="tienda claro" id="productos" data-solo="es">
   <div class="container-xl">
-    <div class="cab"><h2 data-t="t21">Donde hay grasa, hay trapo</h2><p data-t="t22">Para el taller, la imprenta y la planta. Así se ven nuestros trapos trabajando.</p></div>
-    <div class="mos">
-      <figure class="an en"><img src="assets/img/imprenta.webp" alt="Mano limpiando un rodillo de imprenta con un trapo negro" data-a="alt:a9"><figcaption data-t="t23">Imprentas</figcaption></figure>
-      <figure class="co en"><img src="assets/img/taller.webp" alt="Mano limpiando el tanque de una motocicleta con un trapo blanco" data-a="alt:a10"><figcaption data-t="t24">Taller</figcaption></figure>
-      <figure class="co en"><img src="assets/img/aceite.webp" style="object-position:30% 50%" alt="Mano exprimiendo un trapo sobre una máquina industrial" data-a="alt:a11"><figcaption data-t="t25">Aceites</figcaption></figure>
-      <figure class="an en"><img src="assets/img/grasa.webp" style="object-position:60% 40%" alt="Trapo blanco manchado de grasa junto a la cadena de una motocicleta" data-a="alt:a12"><figcaption data-t="t26">Grasa</figcaption></figure>
+    <div class="cab"><h2>Elige tu trapo</h2><p>Precio por libra, a la vista. Agrega lo que necesitas al carrito y envíanos el pedido por WhatsApp.</p></div>
+    <div class="filtros" role="group" aria-label="Filtrar productos">
+      <button type="button" data-fil="" aria-pressed="true">Todos</button><button type="button" data-fil="granel" aria-pressed="false">A granel</button><button type="button" data-fil="ordenado" aria-pressed="false">Ordenado</button><button type="button" data-fil="wipe" aria-pressed="false">Wipe</button>
     </div>
-    <p class="tamb" data-t="t27">También para pintura, hogar y mucho más.</p>
+    <div class="rej" id="rej"></div>
+    <p class="tnota">¿Otra cantidad? Ajusta las libras en el carrito.</p>
   </div>
 </section>
 
 <section class="env" id="envios" data-solo="es">
   <div class="container-xl">
-    <h2 data-t="t28">Cuánto cuesta que te llegue</h2>
-    <div class="ruta"><b data-t="t29">Gratis</b><h3 data-t="t30">Área Metropolitana</h3><p data-t="t31">En pedidos de 20 libras o más.</p></div>
-    <div class="ruta"><b>Q25</b><h3 data-t="t32">Fuera del Área Metropolitana, dentro de la capital</h3><p data-t="t33">Costo de la entrega.</p></div>
-    <div class="ruta"><b data-t="t34">Tú eliges</b><h3 data-t="t35">Interior del país</h3><p data-t="t36">Lo enviamos con el operador que prefieras, como Cargo Expreso o Guatex.</p></div>
+    <h2>Cuánto cuesta que te llegue</h2>
+    <div class="ruta"><b>Gratis</b><h3>Área Metropolitana</h3><p>En pedidos de 20 libras o más.</p></div>
+    <div class="ruta"><b>Q25</b><h3>Fuera del Área Metropolitana, dentro de la capital</h3><p>Costo de la entrega.</p></div>
+    <div class="ruta"><b>Tú eliges</b><h3>Interior del país</h3><p>Lo enviamos con el operador que prefieras, como Cargo Expreso o Guatex.</p></div>
   </div>
 </section>
 
-<section class="reu">
-  <div class="reu-g">
-    <img src="assets/img/usados.webp" alt="Cuatro trapos doblados, dos de ellos manchados de grasa" data-a="alt:a13">
-    <div class="reu-t"><h2 data-t="t37">Se ensucia, se lava, se usa otra vez</h2>
-      <p data-t="t38">El papel se usa una vez y va a la basura. Un trapo industrial se lava y vuelve al trabajo.</p>
-      <p data-t="t39">Además, muchos se fabrican con textiles recuperados, tela que ya no termina en el vertedero.</p></div>
+<section class="usos" id="galeria">
+  <div class="container-xl">
+    <div class="cab"><h2 data-en="Where there's grease, there's a rag">Donde hay grasa, hay trapo</h2><p data-en="For the garage, the print shop and the plant. This is what our rags look like at work.">Para el taller, la imprenta y la planta. Así se ven nuestros trapos trabajando.</p></div>
+    <div class="mos">
+      <figure class="an en"><img src="assets/img/imprenta.webp"  alt="Mano limpiando un rodillo de imprenta con un trapo negro" data-en-alt="Hand cleaning a printing roller with a black rag"><figcaption data-en="Print shops">Imprentas</figcaption><button type="button" data-foto aria-label="Ampliar foto: Imprentas" data-en-aria-label="Enlarge photo: Print shops"></button></figure>
+      <figure class="co en"><img src="assets/img/taller.webp"  alt="Mano limpiando el tanque de una motocicleta con un trapo blanco" data-en-alt="Hand wiping a motorcycle tank with a white rag"><figcaption data-en="Garage">Taller</figcaption><button type="button" data-foto aria-label="Ampliar foto: Taller" data-en-aria-label="Enlarge photo: Garage"></button></figure>
+      <figure class="co en"><img src="assets/img/aceite.webp" style="object-position:30% 50%" alt="Mano exprimiendo un trapo sobre una máquina industrial" data-en-alt="Hand wringing a rag over an industrial machine"><figcaption data-en="Oil">Aceites</figcaption><button type="button" data-foto aria-label="Ampliar foto: Aceites" data-en-aria-label="Enlarge photo: Oil"></button></figure>
+      <figure class="an en"><img src="assets/img/grasa.webp" style="object-position:60% 40%" alt="Trapo blanco manchado de grasa junto a la cadena de una motocicleta" data-en-alt="White rag stained with grease next to a motorcycle chain"><figcaption data-en="Grease">Grasa</figcaption><button type="button" data-foto aria-label="Ampliar foto: Grasa" data-en-aria-label="Enlarge photo: Grease"></button></figure>
+      <figure class="an en"><img src="assets/img/bolsas.webp" style="object-position:50% 40%" alt="Tres bolsas de trapo con la etiqueta de Trapo Limpieza" data-en-alt="Three bags of rags with the Trapo Limpieza label"><figcaption data-en="Color">Color</figcaption><button type="button" data-foto aria-label="Ampliar foto: Color" data-en-aria-label="Enlarge photo: Color"></button></figure>
+      <figure class="co en"><img src="assets/img/estante.webp"  alt="Bolsas de trapo blanco con etiqueta en un estante" data-en-alt="Bags of white rags with labels on a shelf"><figcaption data-en="White">Blanco</figcaption><button type="button" data-foto aria-label="Ampliar foto: Blanco" data-en-aria-label="Enlarge photo: White"></button></figure>
+    </div>
+    <p class="tamb" data-en="Also for paint, home and much more.">También para pintura, hogar y mucho más.</p>
+  </div>
+</section>
+
+<section class="amb claro" id="ambiente">
+  <div class="container-xl amb-g">
+    <div class="amb-f">
+      <!-- Para cambiar las fotos: reemplazar ambiente-1.webp (4:3) y descomentar la segunda (16:9) -->
+      <img class="en" src="assets/img/ambiente-1.webp" alt="Trapos usados y doblados, listos para lavarse y volver a usarse" data-en-alt="Used, folded rags ready to be washed and used again">
+      <!-- <img class="en" src="assets/img/ambiente-2.webp" alt=""> -->
+    </div>
+    <div class="amb-t">
+      <h2 data-en="A rag gets a second life. So does the fabric.">Cada trapo es tela que vuelve a servir</h2>
+      <p data-en="Choosing industrial rags over disposables is good for your operation and for the environment. Here is why.">Usar trapo industrial en lugar de desechables le conviene a tu operación y al medio ambiente. Estas son las razones.</p>
+      <ul class="raz">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-recicla"/></svg><h3 data-en="Recycling and reuse">Reciclaje y reutilización</h3><p data-en="Many rags are made from discarded clothes and fabric, which stay out of the landfill.">Muchos trapos se fabrican con ropa y telas en desuso, que así no terminan en el vertedero.</p></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-caja"/></svg><h3 data-en="Fewer disposables">Menos productos desechables</h3><p data-en="They get washed and used again. Paper towels get used once and thrown away.">Se lavan y se vuelven a usar. La toalla de papel se usa una vez y va a la basura.</p></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-gota"/></svg><h3 data-en="Natural resources saved">Ahorro de recursos naturales</h3><p data-en="Using existing fabric reduces the need for new fibers, and for the water, energy and chemicals to make them.">Aprovechar tela existente reduce la necesidad de fibras nuevas y el agua, la energía y los químicos para producirlas.</p></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-escudo"/></svg><h3 data-en="Durable and efficient">Durabilidad y eficiencia</h3><p data-en="Tough and absorbent, they cover large surfaces with less material and less cleaning product.">Son resistentes y absorbentes: cubren superficies grandes con menos material y menos producto de limpieza.</p></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-nube"/></svg><h3 data-en="Lower CO₂ emissions">Menos emisiones de CO₂</h3><p data-en="Reusing textiles avoids some of the industrial processes that emit the most carbon.">Reutilizar textiles evita parte de los procesos industriales que generan más carbono.</p></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section class="cli claro">
   <div class="container-xl cli-g">
-    <h2 data-t="t40">Ya trabajan con nosotros</h2>
+    <h2 data-en="They already work with us">Ya trabajan con nosotros</h2>
     <ul>
       <li><img src="assets/img/c1.webp" alt="Grupo Plastilene"></li>
       <li class="alto"><img src="assets/img/c2.webp" alt="Distribuidora Ferretera El Colonizador"></li>
@@ -448,34 +518,98 @@ html:not([lang=en]) [data-solo=en],html[lang=en] [data-solo=es]{display:none!imp
 </section>
 </main>
 
-<footer class="fin" id="contacto">
+<footer class="con" id="contacto">
   <div class="container-xl">
-    <div class="fin-g">
-      <div><h2 data-t="t41">¿Cuántas libras necesitas?</h2>
-        <div class="hero-b"><a data-solo="es" class="bt bt-1" href="#pedido" data-t="armar">Armar pedido</a><a data-solo="es" class="bt bt-2" href="tel:+50222515399" data-t="llamar">Llamar 2251-5399</a><a class="bt bt-1" data-amz target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP" data-solo="en">Buy on Amazon</a></div></div>
-      <address class="dat mb-0">
-        <div><strong>Bodega Peniel</strong>25 Calle 0-06 B, Zona 1<br><span data-t="cd">Ciudad de Guatemala, 01001</span><br><a href="https://www.google.com/maps/search/?api=1&query=25+Calle+0-06+Zona+1+Ciudad+de+Guatemala" target="_blank" rel="noopener" data-t="t42">Cómo llegar</a></div>
-        <div data-solo="es"><strong data-t="t43">Teléfonos</strong><a href="tel:+50222515399">2251-5399</a><br><a href="tel:+50230352971">3035-2971</a></div>
-        <div data-solo="es"><strong data-t="t44">Horario</strong><span data-t="hor">Lunes a viernes, 8:00 a 17:00<br>Sábados, 8:00 a 12:00</span><br><span class="abre" id="abre" hidden><i></i><span></span></span></div>
-      </address>
+    <div class="con-g">
+      <div class="con-t"><h2 data-en="Got grease? Get rags.">¿Cuánto trapo necesitas?</h2>
+        <p data-en="Questions about the product or a bulk order? Send us a message.">Cuéntanos qué limpias y te ayudamos a elegir el trapo y la cantidad.</p>
+        <div class="hero-b"><a class="bt bt-wa" data-wa target="_blank" rel="noopener" href="#"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Message us on WhatsApp">Escríbenos por WhatsApp</span></a>
+        <a class="bt bt-2" data-solo="es" href="tel:+50222515399"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>Llamar 2251-5399</a><a class="bt bt-1" data-amz data-solo="en" target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP">Buy on Amazon</a></div></div>
+      <form class="form" id="cot" data-solo="es">
+        <h3>Pide una cotización</h3><p>Para pedidos grandes o compras frecuentes.</p>
+        <div class="dos">
+          <div><label class="lb" for="c-n">Nombre o empresa</label><input class="txt" id="c-n" autocomplete="organization" required></div>
+          <div><label class="lb" for="c-l">Libras aproximadas</label><input class="txt" id="c-l" type="number" min="1" inputmode="numeric" required></div>
+        </div>
+        <label class="lb" for="c-t">Tipo de trapo</label>
+        <select class="txt" id="c-t"><option>No estoy seguro</option><option>A granel</option><option>Ordenado</option><option>Wipe</option></select>
+        <label class="lb" for="c-m">¿Para qué lo usas?</label><textarea class="txt" id="c-m" placeholder="Taller, imprenta, planta..."></textarea>
+        <button class="bt bt-wa" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+      </form>
     </div>
-    <div class="pie"><span data-t="t45">© 2026 Trapo Limpieza, S.A. Producido en Guatemala.</span><span class="rd"><a href="https://www.facebook.com/TrapodeLimpiezagt" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/trapolimpiezagt" target="_blank" rel="noopener">Instagram</a></span><span data-t="t46">Video ilustrativo creado con IA.</span><span>Powered by JMA Digital</span></div>
+    <address class="dat mb-0">
+      <div><svg class="ic" aria-hidden="true"><use href="#i-geo"/></svg><div><strong>Bodega Peniel</strong>25 Calle 0-06 B, Zona 1<br><span data-en="Guatemala City, 01001">Ciudad de Guatemala, 01001</span><br><a href="https://www.google.com/maps/search/?api=1&query=25+Calle+0-06+Zona+1+Ciudad+de+Guatemala" target="_blank" rel="noopener" data-en="Get directions">Cómo llegar</a></div></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg><div><strong data-en="Phone">Teléfonos</strong><a href="tel:+50222515399"><span data-solo="en">+502 </span>2251-5399</a><br><a href="tel:+50230352971"><span data-solo="en">+502 </span>3035-2971</a></div></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-reloj"/></svg><div><strong data-en="Hours (Guatemala time)">Horario</strong><span data-en="Monday to Friday, 8:00 am to 5:00 pm<br>Saturday, 8:00 am to 12:00 pm">Lunes a viernes, 8:00 a 17:00<br>Sábados, 8:00 a 12:00</span><br><span class="abre" id="abre"><i></i><span></span></span></div></div>
+    </address>
+    <div class="pie"><span data-en="© 2026 Trapo Limpieza, S.A. Made in Guatemala.">© 2026 Trapo Limpieza, S.A. Producido en Guatemala.</span><span class="rd"><a href="https://www.facebook.com/TrapodeLimpiezagt" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/trapolimpiezagt" target="_blank" rel="noopener">Instagram</a></span><span data-en="Illustrative video made with AI.">Video ilustrativo creado con IA.</span><span>Powered by JMA Digital</span></div>
   </div>
 </footer>
 
-<div class="barra" id="barra"><div data-solo="es"><span id="m-n"></span><b id="m-t"></b></div><a data-solo="es" class="bt bt-1" href="#boleta" data-t="t47">Ver pedido</a><div data-solo="en"><span>Trapo Limpieza</span><b id="m-p">On Amazon</b></div><a class="bt bt-1" data-amz target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP" data-solo="en">Buy</a></div>
+<div class="flota">
+  <button class="ritmo" id="ritmo" type="button"><span class="on" style="display:flex" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span></span></button>
+  <a class="wa-f" data-wa target="_blank" rel="noopener" href="#" aria-label="Escríbenos por WhatsApp" data-en-aria-label="Message us on WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></a>
+</div>
+<div class="barra-c" data-solo="es"><div><span id="bc-n"></span><b id="bc-t"></b></div><button class="bt bt-1" type="button" data-abre="carrito">Ver carrito</button></div>
+<div class="aviso" id="aviso" role="status"><span></span><button type="button" data-abre="carrito">Ver carrito</button></div>
+
+<dialog class="cajon claro" id="carrito" aria-labelledby="car-h">
+  <div class="caj-h"><h2 id="car-h">Tu carrito</h2><button class="ib" type="button" data-cierra aria-label="Cerrar carrito"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="caj-c">
+    <div class="vacio" id="car-v"><p>Todavía no has agregado trapo.</p><button class="bt bt-az" type="button" data-cierra data-va="#productos">Ver productos</button></div>
+    <div id="car-l">
+      <div class="meta" id="meta"><span></span><div><i></i></div></div>
+      <div id="lineas"></div>
+      <fieldset class="zona"><legend>Entrega</legend>
+        <label><input type="radio" name="z" value="metro" checked><span>Área Metropolitana</span><b data-ez="metro"></b></label>
+        <label><input type="radio" name="z" value="capital"><span>Fuera del área, dentro de la capital</span><b data-ez="capital"></b></label>
+        <label><input type="radio" name="z" value="interior"><span>Interior del país</span><b>Por operador</b></label>
+      </fieldset>
+      <label class="lb" for="nom">Nombre o empresa</label><input class="txt" id="nom" autocomplete="organization">
+      <label class="lb" for="dir">Dirección de entrega</label><input class="txt" id="dir" autocomplete="street-address">
+    </div>
+  </div>
+  <div class="caj-p" id="car-p">
+    <dl class="sumas" aria-live="polite"><div><dt id="s-l"></dt><dd id="s-p"></dd></div><div><dt>Envío</dt><dd id="s-e"></dd></div><div class="tot"><dt>Total</dt><dd id="s-t"></dd></div></dl>
+    <a class="bt bt-wa" id="wa" target="_blank" rel="noopener" href="#"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</a>
+    <p>Confirmamos disponibilidad y forma de pago por WhatsApp.</p>
+  </div>
+</dialog>
+
+<dialog class="cajon" id="menu" aria-label="Menú" data-en-aria-label="Menu">
+  <div class="caj-h"><img class="logo" src="assets/img/logo.webp" width="520" height="285" alt="Trapo Limpieza"><button class="ib" type="button" data-cierra aria-label="Cerrar menú" data-en-aria-label="Close menu"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <nav class="caj-c"><ul>
+    <li data-solo="es"><a href="#productos">Productos</a></li>
+    <li data-solo="en"><a href="#amazon">Product</a></li>
+    <li><a href="#galeria" data-en="Gallery">Galería</a></li>
+    <li data-solo="es"><a href="#envios">Envíos</a></li>
+    <li><a href="#ambiente" data-en="Environment">Medio ambiente</a></li>
+    <li><a href="#contacto" data-en="Contact">Contacto</a></li>
+  </ul></nav>
+  <div class="caj-p"><div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" lang="es" aria-label="Español" aria-pressed="true">Español</button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">English</button></div>
+    <a class="bt bt-wa" data-wa target="_blank" rel="noopener" href="#"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Message us on WhatsApp">Escríbenos por WhatsApp</span></a>
+    <a class="bt bt-1" data-amz data-solo="en" target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0GWW993HP">Buy on Amazon</a></div>
+</dialog>
+
+<dialog class="claro" id="buscar" aria-label="Buscar" data-en-aria-label="Search">
+  <div class="bus-h"><svg class="ic" aria-hidden="true"><use href="#i-lupa"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Busca trapo, wipe, envíos..." data-en-placeholder="Search rags, uses, contact..." aria-label="Buscar en el sitio" data-en-aria-label="Search the site"><button class="ib" type="button" data-cierra aria-label="Cerrar buscador" data-en-aria-label="Close search"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div id="res" aria-live="polite"></div>
+</dialog>
+
+<dialog id="foto" aria-label="Foto ampliada" data-en-aria-label="Enlarged photo"><button class="ib" type="button" data-cierra aria-label="Cerrar foto" data-en-aria-label="Close photo"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><img alt=""></dialog>
 
 <script>
 /* ===== DATOS EDITABLES ===== */
-const WHATSAPP='50230352971'; // confirmar con el cliente que este celular recibe WhatsApp
+const WHATSAPP='50242181019'; // número de prueba de Juanma. Cambiar por el del cliente al publicar.
 const JINGLE={es:'assets/audio/jingle-es.mp3',en:'assets/audio/jingle-en.mp3'};
 const PRODUCTOS=[
- {id:'granel-color',f:'granel',n:'Granel color',en:'Loose, color',c:'Color',p:5,img:'assets/img/granel-color.webp',alt:'Bolsa de trapo a granel de colores',altEn:'Bag of loose colored rags'},
- {id:'granel-blanco',f:'granel',n:'Granel blanco',en:'Loose, white',c:'Blanco',p:8,img:'assets/img/granel-blanco.webp',alt:'Bolsa de trapo a granel blanco',altEn:'Bag of loose white rags'},
- {id:'ordenado-color',f:'ordenado',n:'Ordenado color',en:'Folded, color',c:'Color',p:6.5,img:'assets/img/ordenado-color.webp',alt:'Trapos de colores doblados y apilados en bolsa',altEn:'Colored rags folded and stacked in a bag'},
- {id:'ordenado-blanco',f:'ordenado',n:'Ordenado blanco',en:'Folded, white',c:'Blanco',p:9.5,img:'assets/img/ordenado-blanco.webp',alt:'Trapos blancos doblados y apilados en bolsa',altEn:'White rags folded and stacked in a bag'},
- {id:'wipe-color',f:'wipe',n:'Wipe color',en:'Wipe, color',c:'Color',p:9,img:'assets/img/wipe-color.webp',alt:'Madeja de wipe de color',altEn:'Bundle of colored wipe'},
- {id:'wipe-blanco',f:'wipe',n:'Wipe blanco',en:'Wipe, white',c:'Blanco',p:15,img:'assets/img/wipe-blanco.webp',alt:'Madeja de wipe blanco',altEn:'Bundle of white wipe'}];
+ {id:'granel-color',f:'granel',n:'Granel color',p:5,t:'Piezas sueltas de colores en bolsa. El precio más bajo por libra.',alt:'Bolsa de trapo a granel de colores',k:'suelto taller grasa'},
+ {id:'granel-blanco',f:'granel',n:'Granel blanco',p:8,t:'Piezas blancas sueltas en bolsa.',alt:'Bolsa de trapo a granel blanco',k:'suelto pintura'},
+ {id:'ordenado-color',f:'ordenado',n:'Ordenado color',p:6.5,t:'Piezas de colores dobladas y apiladas.',alt:'Trapos de colores doblados y apilados en bolsa',k:'doblado taller'},
+ {id:'ordenado-blanco',f:'ordenado',n:'Ordenado blanco',p:9.5,t:'Piezas blancas dobladas y apiladas.',alt:'Trapos blancos doblados y apilados en bolsa',k:'doblado imprenta'},
+ {id:'wipe-color',f:'wipe',n:'Wipe color',p:9,t:'Madeja de hilaza de color, en lugar de tela.',alt:'Madeja de wipe de color',k:'hilaza estopa'},
+ {id:'wipe-blanco',f:'wipe',n:'Wipe blanco',p:15,t:'Madeja de hilaza blanca, en lugar de tela.',alt:'Madeja de wipe blanco',k:'hilaza estopa'}];
+const PESOS=[20,50,100];
 const ENVIO={gratisDesde:20,capital:25};
 /* Versión en inglés: copiar aquí lo que muestra la ficha de Amazon. Lo que quede vacío no aparece en la página.
    Ejemplo: precio:'$00.00', fecha:'Dec 22, 2026', detalles:['...','...'] */
@@ -485,182 +619,140 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 document.documentElement.classList.add('js');
 const Q=n=>'Q'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const icono=k=>`<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+const lbs=n=>`${n.toLocaleString('en-US')} ${n===1?'libra':'libras'}`;
+const memo=s=>({pon:(k,v)=>{try{window[s].setItem(k,v)}catch(e){}},lee:k=>{try{return window[s].getItem(k)}catch(e){return null}}});
+const ses=memo('sessionStorage'),loc=memo('localStorage');
+const waURL=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 
-/* ===== IDIOMAS: el español vive en el HTML, el inglés aquí ===== */
-const EN={
- "h1": "Industrial rags built <b>for grease</b>",
- "hp": "For the garage, the print shop and the plant. Made in Guatemala, available on Amazon.",
- "t0": "Skip to order",
- "t1": "Prices",
- "t2": "Uses",
- "t3": "Delivery",
- "t4": "Contact",
- "t5": "Industrial rags from <b>Q5 a pound</b>",
- "t6": "Loose, folded or wipe. Order 20 pounds or more and delivery is free in the Guatemala City metro area.",
- "t7": "Price my order",
- "t8": "Pick your rag. See the total.",
- "t9": "Priced by the pound, no quote needed. Pick a type, tell us how many pounds and send us the finished order on WhatsApp.",
- "t10": "Loose",
- "t11": "Loose pieces in a bag. Our lowest price per pound.",
- "t12": "Folded",
- "t13": "Folded and stacked pieces, ready to pull one at a time.",
- "t14": "A bundle of loose yarn instead of cloth.",
- "t15": "Pounds",
- "t16": "Delivery",
- "t17": "Name or company",
- "t18": "Delivery",
- "t19": "Send on WhatsApp",
- "t20": "Industrial cleaning rags, made in Guatemala",
- "t21": "Where there's grease, there's a rag",
- "t22": "For the garage, the print shop and the plant. This is what our rags look like at work.",
- "t23": "Print shops",
- "t24": "Garage",
- "t25": "Oil",
- "t26": "Grease",
- "t27": "Also for paint, home and much more.",
- "t28": "What delivery costs",
- "t29": "Free",
- "t30": "Guatemala City metro area",
- "t31": "On orders of 20 pounds or more.",
- "t32": "Outside the metro area, within the capital",
- "t33": "Delivery fee.",
- "t34": "You choose",
- "t35": "Rest of the country",
- "t36": "We ship with the carrier you prefer, such as Cargo Expreso or Guatex.",
- "t37": "Gets dirty, gets washed, gets back to work",
- "t38": "Paper gets used once and goes in the trash. An industrial rag gets washed and used again.",
- "t39": "Many are also made from recovered textiles, fabric that no longer ends up in a landfill.",
- "t40": "They already work with us",
- "t41": "Got grease? Get rags.",
- "t42": "Get directions",
- "t43": "Phone",
- "t44": "Hours",
- "t45": "© 2026 Trapo Limpieza, S.A. Made in Guatemala.",
- "t46": "Illustrative video made with AI.",
- "t47": "View order",
- "armar": "Build my order",
- "llamar": "Call 2251-5399",
- "z1": "Guatemala City metro area",
- "z2": "Outside it, within the capital",
- "z3": "Rest of the country",
- "hor": "Monday to Friday, 8:00 am to 5:00 pm<br>Saturday, 8:00 am to 12:00 pm",
- "cd": "Guatemala City, 01001",
- "a0": "Trapo Limpieza, home",
- "a1": "Main",
- "a2": "A mechanic wipes grease off an engine with a white rag",
- "a3": "Rag type",
- "a4": "Your order",
- "a5": "Remove 5 pounds",
- "a6": "Another amount in pounds",
- "a7": "Add 5 pounds",
- "a8": "Optional",
- "a9": "Hand cleaning a printing roller with a black rag",
- "a10": "Hand wiping a motorcycle tank with a white rag",
- "a11": "Hand wringing a rag over an industrial machine",
- "a12": "White rag stained with grease next to a motorcycle chain",
- "a13": "Four folded rags, two of them stained with grease"
-};
+/* ===== IDIOMAS: el español está en el HTML; el inglés, en data-en, data-en-alt, data-en-aria-label y data-en-placeholder ===== */
 const D={
- es:{titulo:document.title,color:'Color',blanco:'Blanco',lb1:'libra',lbs:'libras',lalb:'la libra',gratis:'Gratis',conf:'Por confirmar',aparte:'Aparte',
-  nG:'Entrega sin costo dentro del Área Metropolitana.',nF:f=>`Agrega ${f} ${f===1?'libra':'libras'} y el envío va gratis.`,pide:'Pedir',nC:'Entrega fuera del Área Metropolitana, dentro de la capital.',nI:'El envío lo cobra tu operador: Cargo Expreso, Guatex o el que prefieras.',nV:'Escribe cuántas libras necesitas.',
-  mG:'gratis (Área Metropolitana)',mF:'por confirmar (Área Metropolitana)',mC:' (dentro de la capital)',mI:'interior del país, por operador logístico',
-  hola:'Hola, quiero hacer este pedido:',de:'de',prod:'Producto',env:'Envío',nom:'Nombre',abierto:'Abierto ahora',cerrado:'Cerrado ahora. Deja tu pedido por WhatsApp.',
-  pasa:'Pásale el trapo',otra:'Ensuciar',oye:'Escucha el jingle',para:'Pausar jingle'},
- en:{titulo:'Trapo Limpieza | Industrial rags, available on Amazon',color:'Color',blanco:'White',lb1:'pound',lbs:'pounds',lalb:'per pound',gratis:'Free',conf:'To be confirmed',aparte:'Separate',
-  nG:'Free delivery within the Guatemala City metro area.',nF:f=>`Add ${f} ${f===1?'pound':'pounds'} and delivery is free.`,pide:'Order',nC:'Delivery outside the metro area, within the capital.',nI:'Your carrier charges for shipping: Cargo Expreso, Guatex or the one you prefer.',nV:'Enter how many pounds you need.',
-  mG:'free (Guatemala City metro area)',mF:'to be confirmed (Guatemala City metro area)',mC:' (within the capital)',mI:'rest of the country, by carrier',
-  hola:"Hi, I'd like to place this order:",de:'of',prod:'Product',env:'Delivery',nom:'Name',abierto:'Open now',cerrado:'Closed now. Leave your order on WhatsApp.',
-  pasa:'Wipe it down',otra:'Get it dirty',oye:'Play the jingle',para:'Pause jingle'}};
-const guarda=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},lee=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}};
-let L=new URLSearchParams(location.search).get('lang')||lee('lang');if(L!=='en')L='es';
-const ES={};
-$$('[data-t]').forEach(e=>ES[e.dataset.t]=e.innerHTML);
-$$('[data-a]').forEach(e=>{const [a,k]=e.dataset.a.split(':');ES[k]=e.getAttribute(a)});
+ es:{titulo:document.title,hola:'Hola, quiero información sobre sus trapos.',abierto:'Abierto ahora',cerrado:'Cerrado ahora',oye:'Escucha el ritmo Trapo',para:'Pausar el ritmo',nada:'No encontramos nada con esas palabras. Prueba con "wipe", "blanco" o "envío".'},
+ en:{titulo:'Trapo Limpieza | Industrial rags, available on Amazon',hola:"Hi, I'd like information about your rags.",abierto:'Open now',cerrado:'Closed now',oye:'Play the Trapo beat',para:'Pause the beat',nada:'Nothing matches that. Try "grease", "Amazon" or "contact".'}};
+let L=new URLSearchParams(location.search).get('lang')||ses.lee('lang');if(L!=='en')L='es';
+const ATR=['alt','aria-label','placeholder'],ES=new Map();
+$$('[data-en]').forEach(e=>ES.set(e,e.innerHTML));
+const conAtr=ATR.flatMap(a=>$$(`[data-en-${a}]`).map(e=>[e,a,e.getAttribute(a)]));
 const alCambiar=[];
 function idioma(l){
-  L=l;guarda('lang',l);const t=l==='en'?EN:ES;
-  document.documentElement.lang=l==='en'?'en':'es-GT';document.title=D[l].titulo;
-  $$('[data-t]').forEach(e=>e.innerHTML=t[e.dataset.t]);
-  $$('[data-a]').forEach(e=>{const [a,k]=e.dataset.a.split(':');e.setAttribute(a,t[k])});
+  L=l;ses.pon('lang',l);const en=l==='en';
+  document.documentElement.lang=en?'en':'es-GT';document.title=D[l].titulo;
+  ES.forEach((v,e)=>e.innerHTML=en?e.getAttribute('data-en'):v);
+  conAtr.forEach(([e,a,v])=>e.setAttribute(a,en?e.getAttribute('data-en-'+a):v));
   $$('.idioma button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  $$('[data-wa]').forEach(a=>a.href=waURL(D[l].hola));
   alCambiar.forEach(f=>f());
 }
 $$('.idioma button').forEach(b=>b.addEventListener('click',()=>b.dataset.l!==L&&idioma(b.dataset.l)));
 
-/* catálogo */
-PRODUCTOS.forEach((p,i)=>$(`[data-f="${p.f}"]`).insertAdjacentHTML('beforeend',
-`<label class="prod"><div class="f"><img src="${p.img}" width="560" height="597" alt=""></div><div class="d"><span data-c="${p.id}"></span><b>${Q(p.p)}</b></div><i class="ok" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l5 5L19 7"/></svg></i><input type="radio" name="p" value="${p.id}" ${i?'':'checked'}></label>`));
-
-/* pedido */
-const lb=$('#lb');
-function pinta(){
-  const p=PRODUCTOS.find(x=>x.id===$('[name=p]:checked').value),z=$('[name=z]:checked').value;
-  const n=Math.min(5000,Math.max(0,Math.floor(+lb.value||0))),sub=n*p.p,ok=n>0;
-  const d=D[L],pn=L==='en'?p.en:p.n;let env='',extra=0,nota='',msg='';
-  if(z==='metro'){
-    if(n>=ENVIO.gratisDesde){env=d.gratis;nota=d.nG;msg=d.mG}
-    else{env=d.conf;nota=`${d.nF(ENVIO.gratisDesde-n)} <button type="button" id="sube">${d.pide} ${ENVIO.gratisDesde}</button>`;msg=d.mF}
-  }else if(z==='capital'){env=Q(ENVIO.capital);extra=ENVIO.capital;nota=d.nC;msg=Q(extra)+d.mC}
-  else{env=d.aparte;nota=d.nI;msg=d.mI}
-  if(!ok)nota=d.nV;
-  const u=n===1?d.lb1:d.lbs,t=sub+extra,nom=$('#nom').value.trim();
-  const art=L==='en'?`trapo (${p.en.toLowerCase()})`:p.f==='wipe'?p.n.toLowerCase():'trapo '+(p.f==='granel'?'a ':'')+p.n.toLowerCase();
-  $('#b-n').textContent=pn;$('#b-u').textContent=Q(p.p)+' / lb';
-  $('#s-l').textContent=`${n.toLocaleString('en-US')} ${u}`;$('#s-p').textContent=Q(sub);$('#s-e').textContent=env;$('#s-t').textContent=Q(t);
-  $('#nota').innerHTML=nota;$('#m-n').textContent=`${pn}, ${n} lb`;$('#m-t').textContent=Q(t);
-  $$('[name=lb]').forEach(r=>r.checked=+r.value===n);
-  const w=$('#wa'),texto=`${d.hola}\n\n${n} ${u} ${d.de} ${art} (${Q(p.p)} ${d.lalb})\n${d.prod}: ${Q(sub)}\n${d.env}: ${msg}\nTotal: ${Q(t)}${nom?`\n\n${d.nom}: ${nom}`:''}`;
-  w.href=ok?`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`:'#boleta';
-  w.setAttribute('aria-disabled',!ok);w.style.opacity=ok?1:.55;
-}
-$('#form').addEventListener('input',e=>{if(e.target.name==='lb')lb.value=e.target.value;pinta()});
-$('#form').addEventListener('submit',e=>e.preventDefault());
-$('#form').addEventListener('click',e=>{
-  const d=e.target.dataset?.d;
-  if(d){lb.value=Math.min(5000,Math.max(1,(+lb.value||0)+ +d));pinta()}
-  if(e.target.id==='sube'){lb.value=ENVIO.gratisDesde;pinta();lb.focus({preventScroll:true})}
+/* ===== cajones ===== */
+function abre(id){$$('dialog[open]').forEach(d=>d.close());const d=$('#'+id);d.showModal();if(id==='buscar'){$('#q').value='';halla();$('#q').focus()}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-abre]');if(a){$('#aviso').classList.remove('ver');return abre(a.dataset.abre)}
+  const c=e.target.closest('[data-cierra]');if(c){c.closest('dialog').close();if(c.dataset.va)$(c.dataset.va).scrollIntoView();return}
+  if(e.target.tagName==='DIALOG')e.target.close();
+  const l=e.target.closest('dialog a[href^="#"]');if(l){e.preventDefault();l.closest('dialog').close();const d=$(l.getAttribute('href'));if(d)d.scrollIntoView();if(l.dataset.pro)destaca(l.dataset.pro)}
 });
-$('#wa').addEventListener('click',e=>{if(e.currentTarget.getAttribute('aria-disabled')==='true'){e.preventDefault();lb.focus()}});
-lb.addEventListener('blur',()=>{if(+lb.value<1){lb.value=1;pinta()}});
-function rotula(){PRODUCTOS.forEach(p=>{const d=D[L],i=$(`[name=p][value=${p.id}]`);
-  $(`[data-c="${p.id}"]`).textContent=p.c==='Blanco'?d.blanco:d.color;i.setAttribute('aria-label',`${L==='en'?p.en:p.n}, ${Q(p.p)} ${d.lalb}`);
-  i.closest('.prod').querySelector('img').alt=L==='en'?p.altEn:p.alt})}
-alCambiar.push(rotula,pinta);
+$$('[data-foto]').forEach(b=>b.addEventListener('click',()=>{const i=b.parentElement.querySelector('img'),g=$('#foto img');g.src=i.src;g.alt=i.alt;abre('foto')}));
+
+/* ===== tienda ===== */
+$('#rej').innerHTML=PRODUCTOS.map(p=>`<article class="pro" id="p-${p.id}" data-f="${p.f}">
+ <div class="f"><img src="assets/img/${p.id}.webp" width="560" height="597" alt="${p.alt}"></div>
+ <div class="c"><h3>${p.n}</h3><p class="t">${p.t}</p><div class="pre">${Q(p.p)} <small>/ libra</small></div>
+ <fieldset class="pesos" aria-label="Peso de ${p.n}">${PESOS.map((w,i)=>`<label><input type="radio" name="w-${p.id}" value="${w}" ${i?'':'checked'} aria-label="${w} libras"><span>${w}<i>&nbsp;lb</i></span></label>`).join('')}</fieldset>
+ <div class="sub-t"><span></span><b></b></div>
+ <button class="bt bt-1" type="button" data-mete="${p.id}" aria-label="Agregar ${p.n} al carrito">${icono('carro')}Agregar</button></div></article>`).join('');
+const peso=id=>+$(`[name="w-${id}"]:checked`).value;
+const subt=p=>{const c=$('#p-'+p.id),w=peso(p.id);c.querySelector('.sub-t span').textContent=`${w} lb`;c.querySelector('.sub-t b').textContent=Q(w*p.p)};
+PRODUCTOS.forEach(subt);
+$('#rej').addEventListener('change',e=>{const c=e.target.closest('.pro');if(c)subt(PRODUCTOS.find(p=>'p-'+p.id===c.id))});
+function filtra(f){$$('.pro').forEach(c=>c.hidden=!!f&&c.dataset.f!==f);$$('[data-fil]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fil===f))}
+$$('[data-fil]').forEach(b=>b.addEventListener('click',()=>filtra(b.dataset.fil)));
+$$('[data-ir]').forEach(a=>{const f=a.dataset.ir;a.querySelector('span').textContent=`Desde ${Q(Math.min(...PRODUCTOS.filter(p=>p.f===f).map(p=>p.p)))} la libra`;a.addEventListener('click',()=>filtra(f))});
+function destaca(id){filtra('');const c=$('#p-'+id);c.scrollIntoView({block:'center'});c.classList.remove('halla');void c.offsetWidth;c.classList.add('halla')}
+
+/* ===== carrito: se guarda en este navegador ===== */
+let carro={};
+try{const g=JSON.parse(loc.lee('trapo-carrito')||'{}');PRODUCTOS.forEach(p=>{const n=Math.floor(+g[p.id]);if(n>0)carro[p.id]=Math.min(5000,n)})}catch(e){}
+const enCarro=()=>PRODUCTOS.filter(p=>carro[p.id]);
+function lineas(){
+  $('#lineas').innerHTML=enCarro().map(p=>`<div class="lin" data-id="${p.id}"><img src="assets/img/${p.id}.webp" alt=""><strong>${p.n}<small>${Q(p.p)} / libra</small></strong><b></b>
+  <div class="paso"><button type="button" data-d="-5" aria-label="Quitar 5 libras de ${p.n}">−</button><input type="number" inputmode="numeric" min="1" max="5000" value="${carro[p.id]}" aria-label="Libras de ${p.n}"><button type="button" data-d="5" aria-label="Agregar 5 libras de ${p.n}">+</button></div>
+  <button class="ib" type="button" data-quita aria-label="Quitar ${p.n} del carrito">${icono('basura')}</button></div>`).join('');
+}
+function cuenta(){
+  loc.pon('trapo-carrito',JSON.stringify(carro));
+  const it=enCarro(),n=it.reduce((s,p)=>s+carro[p.id],0),sub=it.reduce((s,p)=>s+carro[p.id]*p.p,0),z=$('[name=z]:checked').value,hay=n>0;
+  const gratis=n>=ENVIO.gratisDesde,extra=z==='capital'?ENVIO.capital:0,env=z==='metro'?(gratis?'Gratis':'Por confirmar'):z==='capital'?Q(ENVIO.capital):'Por operador',t=sub+extra;
+  $('#car-v').hidden=hay;$('#car-v').style.display=hay?'none':'';$('#car-l').hidden=!hay;$('#car-p').hidden=!hay;
+  $$('[data-num]').forEach(e=>{e.hidden=!hay;e.textContent=it.length});$('[data-abre=carrito].car').setAttribute('aria-label',hay?`Abrir carrito: ${it.length} ${it.length===1?'producto':'productos'}, ${lbs(n)}`:'Abrir carrito');
+  document.body.classList.toggle('con-carro',hay);$('#bc-n').textContent=lbs(n);$('#bc-t').textContent=Q(sub);
+  it.forEach(p=>{const l=$(`.lin[data-id="${p.id}"]`);if(l)l.querySelector('b').textContent=Q(carro[p.id]*p.p)});
+  const f=ENVIO.gratisDesde-n;$('#meta').hidden=z!=='metro';$('#meta span').textContent=gratis?'Tu envío va gratis en el Área Metropolitana.':`Agrega ${lbs(f)} más y el envío va gratis en el Área Metropolitana.`;$('#meta i').style.transform=`scaleX(${Math.min(1,n/ENVIO.gratisDesde)})`;
+  $('[data-ez=metro]').textContent=gratis?'Gratis':'Por confirmar';$('[data-ez=capital]').textContent=Q(ENVIO.capital);
+  $('#s-l').textContent=lbs(n);$('#s-p').textContent=Q(sub);$('#s-e').textContent=env;$('#s-t').textContent=Q(t);
+  const zona={metro:'Área Metropolitana',capital:'Fuera del Área Metropolitana, dentro de la capital',interior:'Interior del país'}[z],nom=$('#nom').value.trim(),dir=$('#dir').value.trim();
+  $('#wa').href=waURL(['Hola, quiero hacer este pedido:','',...it.map(p=>`• ${lbs(carro[p.id])} de ${p.n} (${Q(p.p)} la libra): ${Q(carro[p.id]*p.p)}`),'',`Producto: ${Q(sub)}`,`Entrega: ${zona}`,`Envío: ${env}`,`Total: ${Q(t)}`,...(nom?['',`Nombre: ${nom}`]:[]),...(dir?[`Dirección: ${dir}`]:[])].join('\n'));
+}
+const pon=(id,n)=>{if(n>0)carro[id]=Math.min(5000,Math.floor(n));else delete carro[id]};
+let tm;
+document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-mete]');if(m){const id=m.dataset.mete,p=PRODUCTOS.find(x=>x.id===id),w=peso(id);pon(id,(carro[id]||0)+w);lineas();cuenta();
+    const a=$('#aviso');a.firstElementChild.textContent=`${w} lb de ${p.n} en tu carrito`;a.classList.add('ver');clearTimeout(tm);tm=setTimeout(()=>a.classList.remove('ver'),4500);return}
+  const l=e.target.closest('.lin');if(!l)return;const id=l.dataset.id,i=l.querySelector('input');
+  if(e.target.closest('[data-quita]')){pon(id,0);lineas();cuenta();$('#carrito [data-cierra]').focus()}
+  const d=e.target.dataset.d;if(d){const n=Math.max(1,carro[id]+ +d);pon(id,n);i.value=carro[id];cuenta()}
+});
+$('#carrito').addEventListener('input',e=>{const l=e.target.closest('.lin');if(l){const n=Math.floor(+e.target.value);if(n>0)pon(l.dataset.id,n)}cuenta()});
+$('#carrito').addEventListener('change',e=>{const l=e.target.closest('.lin');if(l)e.target.value=carro[l.dataset.id]});
+lineas();cuenta();
+
+/* cotización para pedidos grandes */
+$('#cot').addEventListener('submit',e=>{e.preventDefault();const m=$('#c-m').value.trim();
+  open(waURL(['Hola, quiero una cotización.','',`Nombre o empresa: ${$('#c-n').value.trim()}`,`Libras aproximadas: ${$('#c-l').value}`,`Tipo de trapo: ${$('#c-t').value}`,...(m?[`Uso: ${m}`]:[])].join('\n')),'_blank','noopener')});
+
+/* ===== buscador ===== */
+const llano=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const LUGARES={
+ es:[['#productos','carro','Productos y precios','Los 6 tipos de trapo','precio comprar tienda catalogo libra bolsa'],['#envios','caja','Envíos','Gratis desde 20 libras en el Área Metropolitana','entrega envio costo gratis capital interior cargo expreso guatex domicilio'],['#galeria','lupa','Galería','El trapo en uso','fotos taller imprenta grasa aceite pintura hogar usos'],['#ambiente','recicla','Medio ambiente','Reutilizar en lugar de desechar','ecologia reciclaje sostenible co2 agua planeta ambiente'],['#contacto','geo','Contacto','Dirección, teléfonos y horario','ubicacion direccion telefono horario bodega zona whatsapp cotizacion cotizar mapa']],
+ en:[['#amazon','carro','Buy on Amazon','Product, size and price','amazon price product buy order shipping rag'],['#galeria','lupa','Gallery','Our rags at work','photos garage print shop grease oil paint home uses'],['#ambiente','recicla','Environment','Reuse instead of throwing away','recycling sustainable co2 water planet'],['#contacto','geo','Contact','Address, phone and hours','location address phone hours whatsapp message']]};
+function halla(){
+  const ps=llano($('#q').value).split(/\s+/).filter(Boolean),va=t=>ps.every(w=>llano(t).includes(w.length>4?w.replace(/e?s$/,''):w));
+  const pr=L==='es'?PRODUCTOS.filter(p=>va(`${p.n} ${p.t} ${p.k} ${p.f} trapo`)):[],lu=LUGARES[L].filter(x=>va(x[2]+' '+x[3]+' '+x[4]));
+  $('#res').innerHTML=[...pr.map(p=>`<a href="#p-${p.id}" data-pro="${p.id}"><img src="assets/img/${p.id}.webp" alt=""><span>${p.n}<small>${p.t}</small></span><b>${Q(p.p)}</b></a>`),...lu.map(x=>`<a href="${x[0]}"><span class="pi">${icono(x[1])}</span><span>${x[2]}<small>${x[3]}</small></span></a>`)].join('')||`<p>${D[L].nada}</p>`;
+}
+$('#q').addEventListener('input',halla);
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#res a')?.click()}else if(e.key==='ArrowDown'){e.preventDefault();$('#res a')?.focus()}});
+$('#res').addEventListener('keydown',e=>{const s=e.key==='ArrowDown'?'nextElementSibling':e.key==='ArrowUp'?'previousElementSibling':0;if(s){e.preventDefault();(document.activeElement[s]||(s[0]==='p'?$('#q'):document.activeElement)).focus()}});
 
 /* ficha de Amazon */
 $$('[data-amz]').forEach(a=>a.href=AMAZON.url);
 if(AMAZON.titulo)$('#amz-h').textContent=AMAZON.titulo;
 if(AMAZON.descripcion)$('#amz-d').textContent=AMAZON.descripcion;
-if(AMAZON.precio){const p=$('#amz-p');p.hidden=false;p.textContent=AMAZON.precio;p.insertAdjacentHTML('beforeend',`<small>Amazon price${AMAZON.fecha?' as of '+AMAZON.fecha:''}. It may change.</small>`);$('#m-p').textContent=AMAZON.precio}
+if(AMAZON.precio){const p=$('#amz-p');p.hidden=false;p.textContent=AMAZON.precio;p.insertAdjacentHTML('beforeend',`<small>Amazon price${AMAZON.fecha?' as of '+AMAZON.fecha:''}. It may change.</small>`)}
 if(AMAZON.detalles.length){const u=$('#amz-l');u.hidden=false;AMAZON.detalles.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)})}
-/* la franja del hero deja elegido ese tipo en la calculadora */
-$$('[data-ir]').forEach(a=>{const p=PRODUCTOS.find(x=>x.id===a.dataset.ir);a.querySelector('span').textContent=`Desde ${Q(p.p)} la libra`;
-  a.addEventListener('click',()=>{$(`[name=p][value=${p.id}]`).checked=true;pinta()})});
 
-/* barra móvil: aparece tras el hero, se esconde cuando la boleta está a la vista */
-const vis={h:true,b:false,a:false,f:false},bar=$('#barra');
-const obs=(el,k)=>new IntersectionObserver(([x])=>{vis[k]=x.isIntersecting;bar.classList.toggle('ver',!vis.h&&!vis.b&&!vis.a&&!vis.f)}).observe(el);
-obs($('.hero'),'h');obs($('#boleta'),'b');obs($('#amazon'),'a');obs($('#contacto'),'f');
+/* aparición de fotos y elementos que salen al dejar el inicio */
+new IntersectionObserver(([x])=>document.body.classList.toggle('lejos',!x.isIntersecting)).observe($('.hero'));
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ya');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.en').forEach(e=>io.observe(e));
 
 /* abierto ahora, hora de Guatemala */
 (()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Guatemala',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
 const h=+p.hour,s=p.weekday,si=s==='Sat'?h>=8&&h<12:s!=='Sun'&&h>=8&&h<17,e=$('#abre');
-e.hidden=false;e.classList.toggle('si',si);alCambiar.push(()=>e.lastElementChild.textContent=si?D[L].abierto:D[L].cerrado)})();
+e.classList.toggle('si',si);alCambiar.push(()=>e.lastElementChild.textContent=si?D[L].abierto:D[L].cerrado)})();
 
 /* grasa que se limpia */
 (()=>{
-  const hero=$('#inicio'),caja=$('#limpia'),cv=$('#mugre'),cx=cv.getContext('2d',{willReadFrequently:true}),btn=$('#pista'),im=new Image();
+  const hero=$('#inicio'),caja=$('#limpia'),cv=$('#mugre'),cx=cv.getContext('2d',{willReadFrequently:true}),im=new Image();
   let W,H,ult=null,vivo=0,libre=false,golpes=0,toco=0;
-  const rot=()=>btn.lastElementChild.textContent=libre?D[L].otra:D[L].pasa;alCambiar.push(rot);
-  const limpio=()=>{libre=true;cv.style.opacity=0;rot()};
+  const limpio=()=>{libre=true;cv.style.opacity=0};
   function ensucia(){
     const r=caja.getBoundingClientRect(),e=Math.min(1.5,devicePixelRatio||1,1600/r.width);
     W=cv.width=Math.round(r.width*e);H=cv.height=Math.round(r.height*e);
     const k=Math.max(W/im.width,H/im.height);
     cx.globalCompositeOperation='source-over';cx.drawImage(im,(W-im.width*k)/2,(H-im.height*k)/2,im.width*k,im.height*k);
-    cv.style.opacity=1;libre=false;golpes=0;rot();
+    cv.style.opacity=1;libre=false;golpes=0;
   }
   /* cada pasada son cerdas paralelas: deja vetas en los bordes, como un trapo de verdad */
   function pasa(a,b){
@@ -686,11 +778,10 @@ e.hidden=false;e.classList.toggle('si',si);alCambiar.push(()=>e.lastElementChild
   }
   const todo=[[-.1,.1],[1.1,.02],[-.1,.3],[1.1,.24],[-.1,.52],[1.1,.46],[-.1,.74],[1.1,.68],[-.1,.96],[1.1,.92]];
   let listo=false;
-  btn.addEventListener('click',()=>{if(libre){toco=performance.now()+3000;ensucia();return}quieto?limpio():solo(todo,1500,limpio)});
   /* entrada: una pasada descubre al mecánico; si nadie limpia el resto, se termina solo */
   im.onload=()=>{ensucia();if(quieto){listo=true;limpio();return}
     setTimeout(()=>{listo=true;solo([[-.1,.5],[1.08,.2],[.25,.62],[1.1,.55]],1500)},700);
-    toco=performance.now()+1500;setInterval(()=>{if(!libre&&performance.now()-toco>4500){toco=performance.now();solo(todo,1500,limpio)}},500)};
+    toco=performance.now()+1500;const rl=setInterval(()=>{if(libre)return clearInterval(rl);if(!libre&&performance.now()-toco>4500){toco=performance.now();solo(todo,1500,limpio)}},500)};
   im.src='assets/img/mugre.webp';
   let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!==an){an=innerWidth;if(im.complete&&!libre)ensucia()}});
 })();
@@ -700,23 +791,21 @@ e.hidden=false;e.classList.toggle('si',si);alCambiar.push(()=>e.lastElementChild
 new IntersectionObserver(([x])=>x.isIntersecting?p():v.pause()).observe(v);
 addEventListener('pointerdown',()=>v.paused&&p(),{once:true})})();
 
-/* jingle: uno por idioma. Los navegadores no permiten sonido antes del primer toque o clic,
+/* ritmo Trapo: un jingle por idioma. Los navegadores no permiten sonido antes del primer toque o clic,
    así que se intenta al cargar y, si se bloquea, arranca con la primera interacción. Suena una vez. */
 (()=>{
   const au=new Audio();au.preload='auto';au.volume=.7;
-  const chip=$('#jin'),son=$('#son'),tx=$('#jin-t'),ic=chip.querySelector('path');
-  let espera=lee('jingle')!=='no';
-  const pon=()=>{const u=JINGLE[L];if(au.getAttribute('src')!==u){au.setAttribute('src',u);au.load()}};
-  function pinta(){const s=!au.paused&&!au.ended,t=s?D[L].para:D[L].oye;document.body.classList.toggle('suena',s);tx.textContent=t;son.setAttribute('aria-label',t);son.title=t;
-    ic.setAttribute('d',s?'M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.200z':'M7 4.500v15l12.500-7.500z')}
-  const toca=()=>{pon();return au.play().then(()=>{espera=false;guarda('jingle','si')})};
-  const alterna=()=>{if(au.paused)toca().catch(()=>{});else{au.pause();espera=false;guarda('jingle','no')}};
-  chip.addEventListener('click',alterna);son.addEventListener('click',alterna);
-  ['play','pause','ended'].forEach(n=>au.addEventListener(n,pinta));
+  const chip=$('#jin'),flo=$('#ritmo');let espera=ses.lee('jingle')!=='no';
+  const carga=()=>{const u=JINGLE[L];if(au.getAttribute('src')!==u){au.setAttribute('src',u);au.load()}};
+  function rot(){const s=!au.paused&&!au.ended,t=s?D[L].para:D[L].oye;document.body.classList.toggle('suena',s);chip.setAttribute('aria-pressed',s);$('#jin-t').textContent=t;flo.lastElementChild.textContent=t}
+  const toca=()=>{carga();return au.play().then(()=>{espera=false;ses.pon('jingle','si')})};
+  const alterna=()=>{if(au.paused)toca().catch(()=>{});else{au.pause();espera=false;ses.pon('jingle','no')}};
+  chip.addEventListener('click',alterna);flo.addEventListener('click',alterna);
+  ['play','pause','ended'].forEach(n=>au.addEventListener(n,rot));
   au.addEventListener('timeupdate',()=>$('#ava').style.transform=`scaleX(${au.duration?au.currentTime/au.duration:0})`);
-  alCambiar.push(()=>{const s=!au.paused;pon();if(s)toca().catch(()=>{});pinta()});
+  alCambiar.push(()=>{const s=!au.paused;carga();if(s)toca().catch(()=>{});rot()});
   if(espera){setTimeout(()=>espera&&toca().catch(()=>{}),900);
-    const una=e=>{if(!espera)return fin();if(e.target.closest?.('#jin,#son,a[href^="tel:"],a[target=_blank]'))return;toca().then(fin).catch(()=>{})};
+    const una=e=>{if(!espera)return fin();if(e.target.closest?.('#jin,#ritmo,a[href^="tel:"],a[target=_blank]'))return;toca().then(fin).catch(()=>{})};
     const fin=()=>['click','keydown'].forEach(n=>removeEventListener(n,una));
     ['click','keydown'].forEach(n=>addEventListener(n,una))}
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&!au.paused)au.pause()});

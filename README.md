@@ -8,8 +8,14 @@ Sitio estático bilingüe (ES/EN). No necesita compilación: en Vercel, importar
 - `assets/img` y `assets/fonts`: imágenes y tipografías.
 
 ## Cambios rápidos
-En el `<script>` de `index.html`, bajo **DATOS EDITABLES**: número de WhatsApp, precios y costos de envío.
-El español está en el HTML; el inglés, en los objetos `EN` y `D.en`.
+En el `<script>` de `index.html`, bajo **DATOS EDITABLES**: WhatsApp, productos, precios, pesos y costos de envío.
+El español está en el HTML; el inglés, en los atributos `data-en`.
+
+- **WhatsApp:** `WHATSAPP` tiene un número de prueba de JMA Digital. Cambiarlo por el del cliente al publicar.
+- **Fotos de Medio ambiente:** reemplazar `assets/img/ambiente-1.webp` (4:3) y activar `ambiente-2.webp` (16:9), que está comentada en el HTML.
+
+## Tienda
+El carrito se guarda en el navegador del visitante y el pedido se envía armado por WhatsApp. No cobra en línea ni maneja inventario: para eso hace falta conectar una pasarela de pago y un servidor.
 
 Para compartir directo en inglés: agregar `?lang=en` a la dirección.
 
@@ -18,7 +24,8 @@ En inglés no hay calculadora ni quetzales: los botones llevan a la ficha de Ama
 
 ## Antes de publicar el sitio oficial
 - Quitar `<meta name="robots" content="noindex">`.
-- Confirmar con el cliente: WhatsApp del 3035-2971, precios vigentes e IVA, y tarifas de envío.
+- Cambiar el número de WhatsApp de prueba.
+- Confirmar con el cliente: precios vigentes e IVA, y tarifas de envío.
 - Confirmar la licencia comercial de los jingles.
 
 Propuesta de JMA Digital.
